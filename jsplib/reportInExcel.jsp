@@ -28,13 +28,31 @@
 	try
 	{
 		String xmlFileName=request.getParameter("xmlFileName");
+		if(xmlFileName==null || xmlFileName.trim().isEmpty())
+		{
+			throw new IllegalArgumentException("xmlFileName is required");
+		}
+		xmlFileName=xmlFileName.trim();
+		int extensionIndex=xmlFileName.lastIndexOf('.');
+		if(extensionIndex>=0 && ".csv".equalsIgnoreCase(xmlFileName.substring(extensionIndex)))
+		{
+			xmlFileName=xmlFileName.substring(0,extensionIndex)+".xml";
+		}
 		String columnTitle=request.getParameter("columnTitle");
 		String columnSubTitle=request.getParameter("columnSubTitle");
 		String columnWidth=request.getParameter("columnWidth");
 		String alignStr=request.getParameter("alignStr");
 		String frm_name=request.getParameter("frm_name");
 		String paraValueList=request.getParameter("paraValueList");
-		excelFileName=xmlFileName.replaceAll(".xml",".xls");
+		extensionIndex=xmlFileName.lastIndexOf('.');
+		if(extensionIndex>=0 && ".xml".equalsIgnoreCase(xmlFileName.substring(extensionIndex)))
+		{
+			excelFileName=xmlFileName.substring(0,extensionIndex)+".xls";
+		}
+		else
+		{
+			excelFileName=xmlFileName;
+		}
 		System.out.println(" path:- "+path+"xmlFileName:-"+xmlFileName+"columnTitle:-"+columnTitle+"columnSubTitle:-"+columnSubTitle+"columnWidth:-"+columnWidth+"alignStr:-"+alignStr+"frm_name:-"+frm_name+"paraValueList:-"+paraValueList);
 		res=commonClasses.reportInExcel.callReport(path,xmlFileName,excelFileName,columnTitle,columnSubTitle,columnWidth,alignStr,frm_name,paraValueList);
 		res=excelFileName;

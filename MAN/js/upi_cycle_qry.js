@@ -80,6 +80,8 @@ function tabSelect(clickTab,exitTab)
 }//end function tabSelect
 function fetchData()
 {
+	window.queryReportDataFileName='';
+	tableObject.reportDataFileName='';
 	var baseurl=document.URL;
 	var p=baseurl.indexOf(projectName+'/');
 	p=baseurl.indexOf('/',p+1);
@@ -112,6 +114,8 @@ function fetchData()
 			fileName[1]=colLblQry[1];
 			colLblQry=colLblQry[0];
 		}
+		window.queryReportDataFileName=fileName[1];
+		tableObject.reportDataFileName=fileName[1];
 		fileName='../../config/tempxml/'+fileName[1];
 		tableObject.setCSVDelimiter('!!!!');
 		tableObject.clearAndLoad(fileName,function(){tableObject.selectRow(0,true);

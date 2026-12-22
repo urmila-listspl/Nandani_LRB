@@ -8251,7 +8251,7 @@ function unicodeToString(uniString)
  }
  else
  {
-  //var a=stringToUnicode('dmnaH$Vm© H$moS>');
+  //var a=stringToUnicode('dmnaH$Vmï¿½ H$moS>');
  // alert(a);
   var returnStr = "";
     var escapedSource = escape(uniString);
@@ -10850,6 +10850,11 @@ function exportData(currentObject)
 	else if(currentObject.id=="Run_Report_Excel")
 	{
 		//gridObject.toExcel('http://dhtmlxgrid.appspot.com/export/excel', 'color');
+		var queryGrid=getGridObject("query_table");
+		if(queryGrid)
+		{
+			gridObject=queryGrid;
+		}
 		var baseurl=document.URL;
 		var runReportFile = baseurl.substring(0,baseurl.indexOf(projectName)+projectNameLength);
 		runReportFile = runReportFile+"/jsplib/reportInExcel.jsp";
@@ -10860,7 +10865,29 @@ function exportData(currentObject)
 		var columnList=grid_bean[gridNo+"*"+gridNo+"*"+gridNo];
 		//alert(columnList);
 		columnList=columnList.split(",");
-		var xmlFileName=gridObject.cells(1,colCnt).getValue();
+		var reportDataFileName=window.queryReportDataFileName || gridObject.reportDataFileName;
+		if(!reportDataFileName)
+		{
+			for(var fileCol=0;fileCol<gridObject.getColumnCount();fileCol++)
+			{
+				var cellValue=gridObject.cells(1,fileCol).getValue();
+				if(typeof cellValue=="string")
+				{
+					var fileMatch=cellValue.match(/query_table_[^/\\?#]+\.(?:csv|xml)/i);
+					if(fileMatch)
+					{
+						reportDataFileName=fileMatch[0];
+						break;
+					}
+				}
+			}
+		}
+		if(!reportDataFileName)
+		{
+			alert("Fetch report data before exporting to Excel.");
+			return;
+		}
+		var xmlFileName=reportDataFileName;
 		var lastindexno=xmlFileName.lastIndexOf('/')+1;
 		xmlFileName=xmlFileName.substring(lastindexno);
 		var columnTitleStr="X";
@@ -10909,7 +10936,7 @@ function exportData(currentObject)
 			}
 		}
 		alignStr=alignStr.replace(/number,/g,"right,");
-		alert("columnSubTitle=="+columnSubTitle+"xmlFileName="+xmlFileName+'===columnTitleStr=='+columnTitleStr+'columnSubTitleStr='+columnSubTitleStr+ 'columnWidth=='+columnWidth+' alignStr=='+alignStr);
+		//alert("columnSubTitle=="+columnSubTitle+"xmlFileName="+xmlFileName+'===columnTitleStr=='+columnTitleStr+'columnSubTitleStr='+columnSubTitleStr+ 'columnWidth=='+columnWidth+' alignStr=='+alignStr);
       	var parameterString="?xmlFileName="+xmlFileName+"&columnTitle="+columnTitleStr+"&columnSubTitle="+columnSubTitleStr+"&columnWidth="+columnWidth+"&alignStr="+alignStr;
    		parameterString=parameterString+"&frm_name="+document.getElementById("frm_name").value;
     	//parameterString=parameterString+"&frm_name="+frm_name.innerHTML;
@@ -10942,7 +10969,7 @@ function exportData(currentObject)
 				runReportFile=runReportFile+"&paraValueList="+paraValueList;
 			}
 		}catch(e){}
-		alert("runReportFile="+runReportFile);
+		//alert("runReportFile="+runReportFile);
 		callAjax(runReportFile);
 	}
 }

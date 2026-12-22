@@ -145,7 +145,7 @@
 			<required_in_table>`</required_in_table>
 			<column_type>ro</column_type>
 			<combo_value_prompts>`</combo_value_prompts>
-			<display_width>50</display_width>
+			<display_width>120</display_width>
 			<save_required>n</save_required>
 			<copy_value_from>`</copy_value_from>
 			<hint>STT_TRANRCVDDTTM</hint>
@@ -182,7 +182,7 @@
 			<required_in_table>`</required_in_table>
 			<column_type>ro</column_type>
 			<combo_value_prompts>`</combo_value_prompts>
-			<display_width>50</display_width>
+			<display_width>120</display_width>
 			<save_required>n</save_required>
 			<copy_value_from>`</copy_value_from>
 			<hint>STT_RRN</hint>
@@ -219,7 +219,7 @@
 			<required_in_table>`</required_in_table>
 			<column_type>ro</column_type>
 			<combo_value_prompts>`</combo_value_prompts>
-			<display_width>50</display_width>
+			<display_width>120</display_width>
 			<save_required>n</save_required>
 			<copy_value_from>`</copy_value_from>
 			<hint>STT_PROCCODE</hint>
@@ -256,7 +256,7 @@
 			<required_in_table>`</required_in_table>
 			<column_type>ro</column_type>
 			<combo_value_prompts>`</combo_value_prompts>
-			<display_width>50</display_width>
+			<display_width>120</display_width>
 			<save_required>n</save_required>
 			<copy_value_from>`</copy_value_from>
 			<hint>STT_FROMACNO</hint>
@@ -293,7 +293,7 @@
 			<required_in_table>`</required_in_table>
 			<column_type>ro</column_type>
 			<combo_value_prompts>`</combo_value_prompts>
-			<display_width>50</display_width>
+			<display_width>120</display_width>
 			<save_required>n</save_required>
 			<copy_value_from>`</copy_value_from>
 			<hint>STT_TOACNO</hint>
@@ -330,7 +330,7 @@
 			<required_in_table>`</required_in_table>
 			<column_type>ro</column_type>
 			<combo_value_prompts>`</combo_value_prompts>
-			<display_width>50</display_width>
+			<display_width>120</display_width>
 			<save_required>n</save_required>
 			<copy_value_from>`</copy_value_from>
 			<hint>STT_TRANRCVDDT</hint>

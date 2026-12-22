@@ -55,7 +55,7 @@ String textFile=commonClasses.createFormTextFile.writeFormTextFile(path+"/config
 			<table align="center">
 				<tr>
 					<td>
-					<div id='query_table' name='query_table' style='width:300px; height:350px' >
+					<div id='query_table' name='query_table' style='width:720px; height:350px' >
 					</div>
 					</td>
 				</tr>
@@ -63,7 +63,7 @@ String textFile=commonClasses.createFormTextFile.writeFormTextFile(path+"/config
 			<table align="center">
 				<tr>
 					<td>
-					<div id='query_table_PagingArea' name='query_table_PagingArea' style='width:300px;'>
+					<div id='query_table_PagingArea' name='query_table_PagingArea' style='width:720px;'>
 					</div>
 					</td>
 				</tr>
