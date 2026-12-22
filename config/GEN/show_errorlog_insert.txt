@@ -1,0 +1,1 @@
+ insert into errorlog( erl_solve ,erl_entryno ,erl_jspname ,erl_title ,erl_msg ,erl_statement1 ,erl_entby ,erl_entdt ,erl_enttime  ) values( %erl_solve ,%erl_entryno ,%erl_jspname ,%erl_title ,%erl_msg ,%erl_statement1 ,%erl_entby ,%erl_entdt ,%erl_enttime  )  ### 

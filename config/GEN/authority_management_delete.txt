@@ -1,0 +1,1 @@
+delete from authority_hdr_gen where auth_entryno=%auth_entryno ### delete from authority_tlr_gen where autt_entryno=%autt_entryno and autt_authcode=%autt_authcode ### delete from authority_tll_gen where autl_entryno=%autl_entryno and autl_code=%autl_code ### 

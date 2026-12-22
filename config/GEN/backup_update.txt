@@ -1,0 +1,1 @@
+ update dbbkp_hdr_gen set bkp_status = %bkp_status ,bkp_authby = %bkp_authby ,bkp_authdt = %bkp_authdt ,bkp_curverno = %bkp_curverno ,bkp_comcd = %bkp_comcd  where bkp_path=%bkp_path ### 

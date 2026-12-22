@@ -1,0 +1,1 @@
+select  (`) asondate from queryParameter  where `=%` order by ` ### select  (`) nar_custcd, (`) nar_ourbrncode, (`) nar_ourschmcode, (`) nar_ouracno, (`) acname, (`) nar_ourstatus, (`) nar_othbrncd, (`) nar_othschmcode, (`) nar_othacno, (`) nar_othstatus, (`) remarks, (`) nar_asondate, (`) nar_entry_no from query_table  order by ` ### 

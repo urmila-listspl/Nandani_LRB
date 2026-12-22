@@ -1,0 +1,218 @@
+package auditClasses;
+
+
+import java.sql.*;
+import java.util.*;
+import java.sql.*;
+//import commonClasses.*;
+
+
+public class AudHeadData
+{
+   String adtbatchcd,adtaudithead,adtparameter,adttype,adtautoormanual;
+   int  adthradrowno,adtheadrowno,adtheadrowno1,adtpararowno,adtpararowno1,adtparent1,adtparent2,adtparent3;
+   int adp1rowno,adp2rowno,adp3rowno;
+//   String adtvalue[];
+  // String adtvalue1;    String adtvalue2;   String adtvalue3;   String adtvalue4;
+  Vector v1;
+   public AudHeadData(){}
+   public AudHeadData(String adtbatchcd1,String adtaudithead1,String adtparameter1,int adthradrowno1,
+   int adtpararowno1,int adtparent1_1,int adtparent2_2, int adtparent3_3,int aprowno1,int aprowno2,int aprowno3,
+   Vector v2)
+   //String adtvalue11,String adtvalue12,String adtvalue13,String adtvalue14)
+//   String adtvalue1[])
+   {
+      adtbatchcd=adtbatchcd1;
+	  adtaudithead=adtaudithead1;
+	  adtparameter=adtparameter1;
+	  adthradrowno=adthradrowno1;
+	  adtpararowno=adtpararowno1;
+      adtparent1=adtparent1_1;
+	  adtparent2=adtparent2_2;
+	  adtparent3=adtparent3_3;
+	  adp1rowno=aprowno1;
+	  adp2rowno=aprowno2;
+	  adp3rowno=aprowno3;
+	  v2=new Vector();
+	  v2=v1;
+	  /*adtvalue1=adtvalue11;
+	  adtvalue2=adtvalue12;
+	  adtvalue3=adtvalue13;
+      adtvalue4=adtvalue14;*/
+//      adtvalue1=new String[4];//adtvalue1.length];
+	//  adtvalue[0]=adtvalue1[0];adtvalue[1]=adtvalue1[1];adtvalue[2]=adtvalue1[2];adtvalue[3]=adtvalue1[3];
+	/*  adtvalue[4]=adtvalue1[4];adtvalue[5]=adtvalue1[5];adtvalue[6]=adtvalue1[6];adtvalue[7]=adtvalue1[7];
+	  adtvalue[8]=adtvalue1[8];adtvalue[9]=adtvalue1[9];adtvalue[10]=adtvalue1[10];
+	  adtvalue[11]=adtvalue1[11];adtvalue[12]=adtvalue1[12];
+ 	  adtvalue[13]=adtvalue1[13];adtvalue[14]=adtvalue1[14];adtvalue[15]=adtvalue1[15];
+	  adtvalue[16]=adtvalue1[16];adtvalue[17]=adtvalue1[17];adtvalue[18]=adtvalue1[18];
+	  adtvalue[19]=adtvalue1[19];adtvalue[20]=adtvalue1[20];adtvalue[21]=adtvalue1[21];
+	  adtvalue[22]=adtvalue1[22];adtvalue[23]=adtvalue1[23];adtvalue[24]=adtvalue1[24];
+	  adtvalue[25]=adtvalue1[25];adtvalue[26]=adtvalue1[26];adtvalue[27]=adtvalue1[27];
+	  adtvalue[28]=adtvalue1[28];adtvalue[29]=adtvalue1[29];adtvalue[30]=adtvalue1[30];
+	  adtvalue[31]=adtvalue1[31];adtvalue[32]=adtvalue1[32];adtvalue[33]=adtvalue1[33];
+	  adtvalue[34]=adtvalue1[34];adtvalue[35]=adtvalue1[35];adtvalue[36]=adtvalue1[36];
+	  adtvalue[37]=adtvalue1[37];adtvalue[38]=adtvalue1[38];adtvalue[39]=adtvalue1[39];
+	  adtvalue[40]=adtvalue1[40];adtvalue[41]=adtvalue1[41];adtvalue[42]=adtvalue1[42];
+	  adtvalue[43]=adtvalue1[43];adtvalue[44]=adtvalue1[44];adtvalue[45]=adtvalue1[45];
+	  adtvalue[46]=adtvalue1[46];adtvalue[47]=adtvalue1[47];adtvalue[48]=adtvalue1[48];
+	  adtvalue[49]=adtvalue1[49];*/
+	 /* for (int k=0;k<4;k++)
+	        System.out.println("value="+adtvalue[k]);*/
+   }
+   public  AudHeadData  fetch_object_data(Connection audconn,String audhead,String audbatchcd,String hdorpar,int cnt)  throws Exception
+   {
+   	 //System.out.println(" 1ST LINE OF  fETCH oBJECT ");
+     String indsubhdqry="select  adt_batchcd, adt_audithead, adt_hradrowno, adt_parameter ,";
+     indsubhdqry=indsubhdqry +"nvl(adt_pararowno,0)prowno,nvl(adt_parent1,0)p1,nvl(adt_parent2,0)p2,nvl(adt_parent3,0)p3,";
+     indsubhdqry=indsubhdqry+"nvl(adt_parent1rowno,0)p1rowno,nvl(adt_parent2rowno,0)p2rowno,";
+     indsubhdqry=indsubhdqry+"nvl(adt_parent3rowno,0),nvl(adt_value1,'*')adt_value1,nvl(adt_value2,'*')adt_value2,nvl(adt_value3,'*')adt_value3, nvl(adt_value4,'*')adt_value4, nvl(adt_value5,'*')adt_value5,nvl(adt_value6,'*')adt_value6,  nvl(adt_value7,'*')adt_value7, nvl(adt_value8,'*')adt_value8,nvl(adt_value9,'*')adt_value9,";
+     indsubhdqry=indsubhdqry+"nvl(adt_value10,'*')adt_value10, nvl(adt_value11,'*')adt_value11, nvl(adt_value12,'*')adt_value12,nvl(adt_value13,'*')adt_value13,nvl(adt_value14,'*')adt_value14,";
+     indsubhdqry=indsubhdqry+"nvl(adt_value15,'*')adt_value15,nvl(adt_value16,'*')adt_value16, nvl(adt_value17,'*')adt_value17,nvl(adt_value18,'*')adt_value18, nvl(adt_value19,'*')adt_value19,";
+     indsubhdqry=indsubhdqry+"nvl(adt_value20,'*')adt_value20, nvl(adt_value21,'*')adt_value21, nvl(adt_value22,'*')adt_value22, nvl(adt_value23,'*')adt_value23, nvl(adt_value24,'*')adt_value24,";
+     indsubhdqry=indsubhdqry+"nvl(adt_value25,'*')adt_value25,nvl(adt_value26,'*')adt_value27, nvl(adt_value27,'*')adt_value27,nvl(adt_value28,'*')adt_value28, nvl(adt_value29,'*')adt_value29,";
+     indsubhdqry=indsubhdqry+"nvl(adt_value30,'*')adt_value30, nvl(adt_value31,'*')adt_value31, nvl(adt_value32,'*')adt_value32,nvl(adt_value33,'*')adt_value33,nvl(adt_value34,'*')adt_value34,";
+	 indsubhdqry=indsubhdqry+"nvl(adt_value35,'*')adt_value35,nvl(adt_value36,'*')adt_value36,nvl(adt_value37,'*')adt_value37,nvl(adt_value38,'*')adt_value38,nvl(adt_value39,'*')adt_value39,";
+     indsubhdqry=indsubhdqry+"nvl(adt_value40,'*')adt_value40,nvl(adt_value41,'*')adt_value41,nvl(adt_value42,'*')adt_value42,nvl(adt_value43,'*')adt_value43, nvl(adt_value44,'*')adt_value44,";
+     indsubhdqry=indsubhdqry+"nvl(adt_value45,'*')adt_value45,nvl(adt_value46,'*')adt_value46, nvl(adt_value47,'*')adt_value47,nvl(adt_value48,'*')adt_value48, nvl(adt_value49,'*')adt_value49,";
+     indsubhdqry=indsubhdqry+"nvl(adt_value50,'*')adt_value50 from audit_data where adt_batchcd = '" +audbatchcd ;
+     indsubhdqry=indsubhdqry+"' and  adt_audithead='"+audhead+"'" + " and adt_hradrowno="+cnt;
+  //   System.out.println(" 2ST LINE OF FETCH OBJECT =");//+indsubhdqry);
+     AudHeadData hdobj1=null;
+      //String adtval[]=new String[4];
+	  //String adtval1="",adtval2="",adtval3="",adtval4="";
+	  Vector v2=new Vector();
+	 try
+	 {
+		 PreparedStatement pstsubhead = audconn.prepareStatement(indsubhdqry);
+		 System.out.println(" 3ST LINE OF  fETCH oBJECT =");
+		 ResultSet rs2=pstsubhead.executeQuery();
+		// System.out.println(" 4ST LINE OF  fETCH oBJECT =");
+		 int k=1;
+		 //AudHeadData  hdobj1 = new AudHeadData();
+		 //System.out.println(" IN fETCH oBJECT ");
+		 String  s1="";
+		 int l;
+
+		 while(rs2.next())
+			{
+			//System.out.println(" IN fETCH oBJECT ==IN RS2");
+			 adtbatchcd=rs2.getString(1);adtaudithead=rs2.getString(2);
+			 adthradrowno=rs2.getInt(3);
+			 adtparameter=rs2.getString(4);
+			// System.out.println("1"+adtbatchcd +"2" +adtaudithead +"3"+ adthradrowno +"4" +adtparameter);
+			 adtpararowno=rs2.getInt(5);
+			 adtparent1=rs2.getInt(6); adtparent2=rs2.getInt(7);adtparent3=rs2.getInt(8);
+			 adp1rowno=rs2.getInt(9);
+			 adp2rowno=rs2.getInt(10);
+			 adp3rowno=rs2.getInt(11);
+			// System.out.println("5"+adtpararowno +"6" +adtparent1 +"7"+ adtparent2 +"8" +adtparent3);
+			 //System.out.println("9"+adparaent1rowno +"10" +adparaent2rowno +"11"+ adparaent3rowno);
+             String colvalue="";
+			 int x=12;
+
+
+			 for (k=0;k<50;k++,x++)
+				 {
+				 /*  String colnm ="adt_value" +k;
+				   //System.out.println(k+"==="+colnm);
+				   System.out.println("x="+x);
+				   colvalue =rs2.getString(x);
+				   System.out.println(k+"*****"+colvalue);
+				   adtvalue[k]=new String(colvalue);
+				   s1=s1+adtvalue[k]+" ,";
+				   //System.out.println(colnm +" "+adtvalue[k-1]);
+				   System.out.println(x +"=="+adtvalue[k]);*/
+
+				   v2.add(new String(rs2.getString(x)));
+//				   				 v2.add(new String(rs2.getString(13)));
+//				   				 v2.add(new String(rs2.getString(14)));
+//				   v2.add(new String(rs2.getString(15)));
+				 }
+
+
+		// 		  adtval1=new String(rs2.getString(12));adtval2=new String(rs2.getString(13));
+		//		  adtval3=new String(rs2.getString(14));adtval4=new String(rs2.getString(15));
+
+//				  adtval[0]=new String(rs2.getString(12));adtval[1]=new String(rs2.getString(13));
+	//			  adtval[2]=new String(rs2.getString(14));adtval[3]=new String(rs2.getString(15));
+				/*  adtval[4]=new String(rs2.getString(16));adtval[5]=new String(rs2.getString(17));
+				  adtval[6]=new String(rs2.getString(18));adtval[7]=new String(rs2.getString(19));
+				  adtval[8]=new String(rs2.getString(20));adtval[9]=new String(rs2.getString(21));
+				  adtval[10]=new String(rs2.getString(22));adtval[11]=new String(rs2.getString(23));
+				  adtval[12]=new String(rs2.getString(24));
+				  adtval[13]=new String(rs2.getString(25));adtval[14]=new String(rs2.getString(26));
+				  adtval[15]=new String(rs2.getString(27));
+				  adtval[16]=new String(rs2.getString(28));adtval[17]=new String(rs2.getString(29));
+				  adtval[18]=new String(rs2.getString(30));
+				  adtval[19]=new String(rs2.getString(31));adtval[20]=new String(rs2.getString(32));
+				  adtval[21]=new String(rs2.getString(33));
+				  adtval[22]=new String(rs2.getString(34)); adtval[23]=new String(rs2.getString(35));
+				  adtval[24]=new String(rs2.getString(36)); adtval[25]=new String(rs2.getString(37));
+				  adtval[26]=new String(rs2.getString(38));
+				  adtval[27]=new String(rs2.getString(39));adtval[28]=new String(rs2.getString(40));
+				  adtval[29]=new String(rs2.getString(41));adtval[30]=new String(rs2.getString(42));
+				  adtval[31]=new String(rs2.getString(43));
+				  adtval[32]=new String(rs2.getString(44));adtval[33]=new String(rs2.getString(45));
+				  adtval[34]=new String(rs2.getString(46));
+				  adtval[35]=new String(rs2.getString(47));
+				  adtval[36]=new String(rs2.getString(48));adtval[37]=new String(rs2.getString(49));
+				  adtval[38]=new String(rs2.getString(50));adtval[39]=new String(rs2.getString(51));
+				  adtval[40]=new String(rs2.getString(52));
+				  adtval[41]=new String(rs2.getString(53));adtval[42]=new String(rs2.getString(54));
+				  adtval[43]=new String(rs2.getString(55));
+				  adtval[44]=new String(rs2.getString(56));adtval[45]=new String(rs2.getString(57));
+				  adtval[46]=new String(rs2.getString(58));adtval[47]=new String(rs2.getString(59));
+				  adtval[48]=new String(rs2.getString(60));
+				  adtval[49]=new String(rs2.getString(61));*/
+			 }
+            System.out.println(" IN FETCH oBJECT === END OF WHILE ");
+            //for (k=0;k<4;k++)
+	      //      System.out.print(adtval1+"=="+adtval2+"=="+adtval3+"=="+adtval4);
+           // System.out.println("END OF display loop");
+	   }
+	   catch(SQLException se)
+	   {
+  		   System.out.println("SQLException ="+se);
+	   }
+	   catch(Exception e1)
+	   {
+  		   System.out.println("null Exception ="+e1);
+	   }
+     System.out.println(" before object creation ");
+     hdobj1=new AudHeadData(adtbatchcd,adtaudithead,adtparameter,adthradrowno,adtpararowno,adtparent1,adtparent2,adtparent3 ,adp1rowno,adp2rowno,adp3rowno,v2);
+     //adtval1,adtval2,adtval3,adtval4);
+	 //adtval);
+	 System.out.println(" after object ");
+
+	 return hdobj1;
+  }
+/*   public  String getValue(int index)
+   {
+     return adtvalue[index-1];
+   }*/
+
+
+   public String getadtbatchcd(){return adtbatchcd;}
+   public String getadtaudithead(){ return adtaudithead;}
+   public String getadtparameter(){return adtparameter;}
+   public int getadtheadrowno() { return adtheadrowno;}
+   public int getadtpararowno() { return adtpararowno;}
+   public int getadtparent1() { return adtparent1;}
+   public int getadtparent2() {return adtparent2;}
+   public int getadtparent3() { return adtparent3;}
+   public int getadp1rowno() { return adp1rowno;}
+   public int getadp2rowno() { return adp2rowno;}
+   public int getadp3rowno() { return adp3rowno;}
+ //  public int getadtlength(){ return adtvalue.length;}
+   /*public String getvalues()
+   {
+      String actvalues=new String();
+     for ( int i=0;i<=19;i++)
+	  {
+        actvalues =actvalues+adtvalue[i]+"@";
+	  }
+	  return actvalues;
+   }*/
+
+}

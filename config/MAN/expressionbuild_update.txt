@@ -1,0 +1,1 @@
+ update dummy set where tablelist=%tablelist ###  update qurybuilddeftlr set where alias=%alias ###  update qurybuilddeftlrdummy set where column_code1=%column_code1 ###  update std_funct set where sf_funcname=%sf_funcname ###  update std_funct2 set where sf_funcname1=%sf_funcname1 ### 

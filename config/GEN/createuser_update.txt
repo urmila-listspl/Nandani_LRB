@@ -1,0 +1,1 @@
+ update users_mst_gen set usm_initials = %usm_initials ,usm_code = %usm_code ,usm_name = %usm_name ,usm_status = %usm_status ,usm_prevstatus = %usm_prevstatus ,usm_entryby = %usm_entryby ,usm_entrydate = %usm_entrydate  where usm_initials=%usm_initials and usm_code=%usm_code ### 

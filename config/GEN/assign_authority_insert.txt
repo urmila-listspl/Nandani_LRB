@@ -1,0 +1,1 @@
+ insert into authority_dummy( auth_modulecode  ) values( %auth_modulecode  )  ###  insert into authority_mst( aum_user ,aum_module ,aum_progtype ,aum_progcode ,aum_authstr  ) values( %aum_user ,%aum_module ,%aum_progtype ,%aum_progcode ,%aum_authstr  )  ### 

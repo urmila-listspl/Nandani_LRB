@@ -1,0 +1,1 @@
+select  (`) schmcd, (`) brncd from queryParameter  where `=%` order by ` ### select  (`) brncode, (`) schmcode, (`) acno, (`) custcd, (`) acname, (`) ckycno, (`) oidcd from query_table  order by ` ### 

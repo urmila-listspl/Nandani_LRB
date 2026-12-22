@@ -1,0 +1,1 @@
+delete from queryParameter where `=%` ### delete from query_table where `=%` ### 

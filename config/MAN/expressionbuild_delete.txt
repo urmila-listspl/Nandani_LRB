@@ -1,0 +1,1 @@
+delete from dummy where tablelist=%tablelist ### delete from qurybuilddeftlr where alias=%alias ### delete from qurybuilddeftlrdummy where column_code1=%column_code1 ### delete from std_funct where sf_funcname=%sf_funcname ### delete from std_funct2 where sf_funcname1=%sf_funcname1 ### 

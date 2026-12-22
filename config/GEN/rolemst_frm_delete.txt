@@ -1,0 +1,1 @@
+delete from rolemst_gen where rom_code=%rom_code ### 

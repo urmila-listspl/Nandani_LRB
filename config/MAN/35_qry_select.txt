@@ -1,0 +1,1 @@
+select  (`) how_many_top, (`) asondate from queryParameter  where `=%` order by ` ### select  (`) brncode, (`) schmcd, (`) acno, (`) name, (`) cust_code, (`) ledgrbal, (`) totostbal, (`) out_ibal, (`) sanct_amt, (`) panno, (`) npaprov, (`) npausecprov, (`) npasecprov, (`) npastatus from query_table  order by ` ### 

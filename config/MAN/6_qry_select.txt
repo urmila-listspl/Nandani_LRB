@@ -1,0 +1,1 @@
+select  (`) fdate, (`) tdate, (`) actype from queryParameter  where `=%` order by ` ### select  (`) brncode, (`) type, (`) scheme, (`) acno, (`) name, (`) closedate, (`) custid from query_table  order by ` ### 

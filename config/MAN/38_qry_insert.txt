@@ -1,0 +1,1 @@
+ insert into queryParameter( ) values(  )  ###  insert into query_table( ) values(  )  ### 

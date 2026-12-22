@@ -1,0 +1,1 @@
+delete from authstack where aus_progcode=%aus_progcode ### 

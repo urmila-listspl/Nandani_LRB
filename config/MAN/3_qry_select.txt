@@ -1,0 +1,1 @@
+select  (`) fromdt, (`) todt, (`) famount from queryParameter  where `=%` order by ` ### select  (`) custcode, (`) custname, (`) branch, (`) scheme, (`) acno, (`) deposit_amt, (`) total_deposit_amount, (`) cust_type, (`) custtype, (`) panno from query_table  order by ` ### 

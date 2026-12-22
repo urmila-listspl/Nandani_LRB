@@ -1,0 +1,1 @@
+ update std_funct set sf_type = %sf_type ,sf_funcname = %sf_funcname ,sf_dbdriver = %sf_dbdriver ,sf_descr = %sf_descr ,sf_curstatus = %sf_curstatus ,sf_arguments = %sf_arguments ,sf_details = %sf_details ,sf_usage = %sf_usage ,sf_entdt = %sf_entdt ,sf_entby = %sf_entby  where sf_funcname=%sf_funcname ### 

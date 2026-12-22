@@ -1,0 +1,1 @@
+delete from demo where demoid=%demoid ### delete from demotlr where dt_id=%dt_id ### 

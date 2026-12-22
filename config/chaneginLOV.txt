@@ -1,0 +1,2 @@
+-------- add tag in lov2 or lov1 .... xml file
+<collocale>english,english</collocale> 

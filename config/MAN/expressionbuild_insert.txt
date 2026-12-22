@@ -1,0 +1,1 @@
+ insert into dummy( ) values(  )  ###  insert into qurybuilddeftlr( ) values(  )  ###  insert into qurybuilddeftlrdummy( ) values(  )  ###  insert into std_funct( ) values(  )  ###  insert into std_funct2( ) values(  )  ### 

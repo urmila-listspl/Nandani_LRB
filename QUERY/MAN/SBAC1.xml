@@ -1,0 +1,226 @@
+<form>
+	<title>SBAC1</title>
+	<labels>
+		<label id='lbl_PRM_SCHEME_CODE_value'>PRM_SCHEME_CODE Value</label>
+		<label id='lbl_PRM_FROM_DT_value'>PRM_FROM_DT Value</label>
+		<label id='lbl_PRM_TO_DT_value'>PRM_TO_DT Value</label>
+	</labels>
+	<gridlabels id='gridbox1'>A/C No.,A/C Name,A/C Opening Date,SBAC1,gridbox1</gridlabels>
+	<gridcolumns id='gridbox1'>sbm_acno,sbm_acname,sbm_acopndt,SBAC1,gridbox1</gridcolumns>
+	<table id='parameter_mst'>
+		<type>master</type>
+		<query>select qrpm_prmid, qrpm_prmtitle,qrpm_datatype,qrpm_colinitval,qrpm_pstoothqry from queryrept_prmtl1_gen where qrpm_prgid='SBAC1'and qrpm_qryorrpt ='Q' and qrpm_module= 'MAN' order by qrpm_dispseq</query>
+		<fields>
+			<field id='PRM_SCHEME_CODE_value'>
+				<fieldquery>`</fieldquery>
+				<column_nm>scheme code</column_nm>
+				<database>y</database>
+				<datatype>varchar</datatype>
+				<justify>`</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>y</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>y</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>`</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='PRM_FROM_DT_value'>
+				<fieldquery>`</fieldquery>
+				<column_nm>from date</column_nm>
+				<database>y</database>
+				<datatype>date</datatype>
+				<justify>`</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>y</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>y</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>`</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='PRM_TO_DT_value'>
+				<fieldquery>`</fieldquery>
+				<column_nm>to date</column_nm>
+				<database>y</database>
+				<datatype>date</datatype>
+				<justify>`</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>y</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>y</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>`</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+		</fields>
+	</table>
+	<table id='SBAC1'>
+		<type>detail</type>
+		<query>select sbm_acno,sbm_acname, to_char(sbm_acopndt,'dd/mm/yyyy') sbm_acopndt  from CUSTODIAN.sbaccmstr@LINKTOCUSTODIAN
+
+ where sbm_schmcode = %1    and  sbm_acopndt between 
+
+ %2   and  %3 </query>
+		<fields>
+			<field id='sbm_acno'>
+				<fieldquery>`</fieldquery>
+				<column_nm>sbm_acno</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>100</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='sbm_acname'>
+				<fieldquery>`</fieldquery>
+				<column_nm>sbm_acname</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>250</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='sbm_acopndt'>
+				<fieldquery>`</fieldquery>
+				<column_nm>sbm_acopndt</column_nm>
+				<database>n</database>
+				<datatype>date</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>100</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='SBAC1'>
+				<fieldquery>`</fieldquery>
+				<column_nm>SBAC1</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='gridbox1'>
+				<fieldquery>`</fieldquery>
+				<column_nm>gridbox1</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+		</fields>
+	</table>
+</form>

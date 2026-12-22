@@ -1,0 +1,1 @@
+ insert into querylov_mst_gen( ) values(  )  ###  insert into querylov_gen( ) values(  )  ### 

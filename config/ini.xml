@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<ini>
+<database>O</database>
+<modulecd>LRB</modulecd>
+<bankname>Nandani Sahakari Bank Ltd.,Nandani</bankname>
+<conn_String>172.31.201.10:1632:nandani</conn_String>
+<glob_locale>1</glob_locale>
+<path>D:/apache-tomcat-10.1.25/webapps/Nandani_LRB/</path>
+<lovXmlFiles>D:/apache-tomcat-10.1.25/webapps/Nandani_LRB/</lovXmlFiles>
+<locale>english</locale>
+<helpKeyOne>F9</helpKeyOne>
+<helpKeyTwo>F9</helpKeyTwo>
+<imagePath>\\D:\\apache-tomcat-10.1.25\\webapps\\Nandani_LRB\\MAN\\images\\</imagePath>
+<excelPath>\\D:\\apache-tomcat-10.1.25\\webapps\\Nandani_LRB\REPORT\TempExcel\</excelPath>
+</ini>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<form>
+	<framework_version>1</framework_version>
+	<lovXml>ô</lovXml>
+	<title>Temporary File Deletion</title>
+	<table id="dummy">
+		<type>master</type>
+		<query>ô</query>
+		<deleteAllow>n</deleteAllow>
+		<deleteValidateQuery>ô</deleteValidateQuery>
+		<database_block>`</database_block>
+		<primary_key_fields>`</primary_key_fields>
+		<foreign_key_fields>ô</foreign_key_fields>
+	 	<fields>
+			<field id="usm_initials">
+				<fieldquery>ô</fieldquery>
+				<fieldquery_map>ô</fieldquery_map>
+				<prompt_id>lbl_usm_initials</prompt_id>
+				<prompt>User Code</prompt>
+				<database>y</database>
+				<column_nm>usm_initials</column_nm>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>u</case_restriction>
+				<enabled>y</enabled>
+				<visible>y</visible>
+				<min_length>`</min_length>
+				<max_length>`</max_length>
+				<lowest_value>ô</lowest_value>
+				<highest_value>ô</highest_value>
+				<required>y</required>
+				<format_mask>ô</format_mask>
+				<initial_value>ô</initial_value>
+				<isa_code_field>ô</isa_code_field>
+				<not_allowed_char>`@$%*()+=\;':",./?</not_allowed_char>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>`</lovreqd>
+				<required_in_table>`</required_in_table>
+				<column_type>ô</column_type>
+				<combo_value_prompts>ô</combo_value_prompts>
+				<display_width>0</display_width>
+				<modification_trace_required>ô</modification_trace_required>
+				<save_required>n</save_required>
+				<copy_value_from>ô</copy_value_from> 
+				<hint>ô</hint>
+				<localePromptId>ô</localePromptId>
+			</field>
+		</fields>
+	</table>
+</form>

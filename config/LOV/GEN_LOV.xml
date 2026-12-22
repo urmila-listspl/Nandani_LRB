@@ -1,0 +1,164 @@
+<?xml version="1.0"?>
+<lov id="GEN_LOV">
+<lovquery id="crmCodeName">
+		<query>select crm_code, crm_name from crmmaster order by crm_code</query>
+		<colhead>Code, Name</colhead>
+		<colwidth>150,250</colwidth>
+		<colalign>left,left</colalign> 
+	</lovquery>
+	<lovquery id="dataField">
+		<query>select qift_datafield, qift_name from quotinvfortlr order by 1</query>
+		<colhead>Data Field, Name</colhead>
+		<colwidth>150,250</colwidth>
+		<colalign>left,left</colalign> 
+	</lovquery>
+	<lovquery id="formatCodeName">
+		<query>select dfh_formatcode, dfh_formatname from dataformathdr where dfh_formattype='BASE' order by dfh_formatcode</query>
+		<colhead>Code, Name</colhead>
+		<colwidth>150,250</colwidth>
+		<colalign>left,left</colalign> 
+	</lovquery>
+	<lovquery id="dataTblNms">
+		<query>select table_name from user_tables order by table_name</query>
+		<colhead>Table Name</colhead>
+		<colwidth>400</colwidth>
+		<colalign>left</colalign> 
+	</lovquery>
+	<lovquery id="datacolNms">
+		<query>select distinct column_name from all_tab_columns where table_name =%1 and  column_name!=nvl( %2 ,'x') order by column_name</query>
+		<colhead>Column Name</colhead>
+		<colwidth>400</colwidth>
+		<colalign>left</colalign> 
+	</lovquery>
+	<lovquery id="query_rept_form">	
+   		<query>select rdf_reportcode,rdf_desc,rdf_procedure qrdf_dbprocwithprm from rept_defmst_gen where 1= %1 and rdf_module= %2 union select qrdf_prgid,qrdf_desc,qrdf_dbprocwithprm from queryrept_defmst_gen where 2= %1 and qrdf_module= %2 </query>
+   		<colhead>ID,Description,proc name</colhead>
+   		<colwidth>200,200,0</colwidth>
+   		<colalign>left,left,left</colalign>
+    </lovquery>	
+<lovquery id="rept_def_mst_query">	
+	<query>select distinct rqg_id,rqg_desc from rept_query_gen where rqg_reportcode!=%1 </query>
+	<colhead>ID,Description</colhead>
+	<colwidth>100,300</colwidth>
+	<colalign>left,left</colalign>
+	</lovquery>
+	<lovquery id="rept_perdefineband_gen">	
+		<query>select rbpr_bandcode from rept_perdefineband_gen</query>
+		<colhead>Band</colhead>
+		<colwidth>400</colwidth>
+		<colalign>left</colalign>
+	</lovquery>
+	<lovquery id="queryrept_defmst_gen_qid">	
+		<query>select qrdf_prgid, qrdf_desc from queryrept_defmst_gen  where qrdf_module =%1 order by qrdf_prgid </query>
+		<colhead>Query ID,Description</colhead>
+		<colwidth>200,200</colwidth>
+		<colalign>left,left</colalign>
+	</lovquery>
+	<lovquery id="queryrept_defmst_gen_linkedtoq">	
+		<query>select qrdf_prgid, qrdf_desc from queryrept_defmst_gen where qrdf_linkedqry!=qrdf_prgid </query>
+		<colhead>LinkToQuery,DESC</colhead>
+		<colwidth>200,200</colwidth>
+		<colalign>left,left</colalign>
+	</lovquery>	
+	<lovquery id="usm_initial_name">	
+		<query>select usm_initials, usm_name from users_mst_gen where nvl(USM_USERSTATUS,'X')!='R' order by usm_initials</query>
+		<colhead>User Initial,User Name</colhead>
+		<colwidth>100,200</colwidth>
+		<colalign>left,left</colalign>
+		<lovHeightWidth>350,350</lovHeightWidth>
+	</lovquery>
+	<lovquery id="company">	
+		<query>select com_code, com_name from companymaster order by 1</query>
+		<colhead>Company Code,Name</colhead>
+		<colwidth>100,200</colwidth>
+		<colalign>left,left</colalign>
+	</lovquery>
+	<lovquery id="auth_module">	
+   		<query>select mpg_code, mpg_desc from module_prm_gen  order by mpg_code </query>
+   		<colhead>Module Code,Module Name</colhead>
+   		<colwidth>150,250</colwidth>
+   		<colalign>left,left</colalign>
+  	</lovquery>
+	<lovquery id="auth_prgcode">	
+   		<query>select prgh_code,prgh_title from program_mst_gen where prgh_type= %1 and prgh_module= %2 order by prgh_code</query>
+   		<colhead>Program Code,Program Title</colhead>
+   		<colwidth>150,250</colwidth>
+   		<colalign>left,left</colalign>
+  	</lovquery>
+	<lovquery id="userCodeName">	
+		<query>SELECT USM_CODE, USM_NAME FROM USERS_MST_GEN ORDER BY USM_CODE</query>
+		<colhead>User Code,User Name</colhead>
+		<colwidth>100,200</colwidth>
+		<colalign>left,left</colalign>
+	</lovquery>
+	<lovquery id="auth_module">	
+   		<query>select mpg_code, mpg_desc from module_prm_gen order by mpg_code </query>
+   		<colhead>Module Code,Module Name</colhead>
+   		<colwidth>80,150</colwidth>
+   		<colalign>left,left</colalign>
+  	</lovquery>
+	<lovquery id="auth_prgcode">	
+   		<query>select prgh_code,prgh_title from program_mst_gen where prgh_type= %1 and prgh_module= %2 order by prgh_code</query>
+   		<colhead>Program Code,Program Title</colhead>
+   		<colwidth>150,250</colwidth>
+   		<colalign>left,left</colalign>
+  	</lovquery>
+      <lovquery id="query_rept_form">	
+   		<query>select rdf_reportcode,rdf_desc,rdf_procedure qrdf_dbprocwithprm from rept_defmst_gen where 1= %1 and rdf_module= %2 union select qrdf_prgid,qrdf_desc,qrdf_dbprocwithprm from queryrept_defmst_gen where 2= %1 and qrdf_module= %2 </query>
+   		<colhead>ID,Description,proc name</colhead>
+   		<colwidth>200,200,0</colwidth>
+   		<colalign>left,left,left</colalign>
+      </lovquery>
+      <lovquery id="office_auth_module">	
+   		<query>select distinct mpg_code, mpg_desc from module_prm_gen</query>
+   		<colhead>Module Code,Title</colhead>
+   		<colwidth>150,200</colwidth>
+   		<colalign>left,left</colalign>
+      </lovquery>
+      <lovquery id="office_auth_program">	
+   		<query>select distinct prgh_code,prgh_title from program_mst_gen where prgh_module= %1 and prgh_type='P'</query>
+   		<colhead>Program Code,Title</colhead>
+   		<colwidth>150,200</colwidth>
+   		<colalign>left,left</colalign>
+      </lovquery>
+      <lovquery id="office_auth_org">	
+   		<query>select distinct ocsm_chartid,ocsm_title from orgchart_mst_gen order by 1 </query>
+   		<colhead>Organization Code,Title</colhead>
+   		<colwidth>150,200</colwidth>
+   		<colalign>left,left</colalign>
+      </lovquery>
+      <lovquery id="office_auth_user">	
+   		<query>select distinct usm_initials,usm_name from users_mst_gen order by 1 </query>
+   		<colhead>User Code,User Name</colhead>
+   		<colwidth>150,200</colwidth>
+   		<colalign>left,left</colalign>
+      </lovquery>  	  		  	
+	<lovquery id="moduleName">	
+		<query>SELECT MPG_CODE, MPG_DESC FROM module_prm_gen ORDER BY MPG_CODE</query>
+		<colhead>City Code,City Name</colhead>
+		<colwidth>100,200</colwidth>
+		<colalign>left,left</colalign>
+	</lovquery> 
+	<lovquery id="queryMainMenu">	
+		<query>select distinct qrdf_mainmenu from queryrept_defmst_gen  where qrdf_mainmenu is not null order by qrdf_mainmenu</query>
+		<colhead>Main Menu Name</colhead>
+		<colwidth>300</colwidth>
+		<colalign>left</colalign>
+	</lovquery>
+	<lovquery id="querySubMenu_1">	
+		<query>select distinct qrdf_submenu_1 from queryrept_defmst_gen where qrdf_submenu_1 is not null order by qrdf_submenu_1</query>
+		<colhead>First Level Sub Menu </colhead>
+		<colwidth>300</colwidth>
+		<colalign>left</colalign>
+	</lovquery>
+	<lovquery id="querySubMenu_2">	
+		<query>select distinct qrdf_submenu_2 from queryrept_defmst_gen where qrdf_submenu_2 is not null order by qrdf_submenu_2</query>
+		<colhead>Second Level Menu</colhead>
+		<colwidth>300</colwidth>
+		<colalign>left</colalign>
+	</lovquery>
+	<height>30</height>
+   <width>20</width>
+   <xpos>0</xpos>
+   <ypos>0</ypos>
+</lov>

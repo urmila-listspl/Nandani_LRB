@@ -1,0 +1,1 @@
+select  (`) asondate from queryParameter  where `=%` order by ` ### select  (`) srno, (`) district, (`) name_of_bank, (`) branch_name, (`) branchcode, (`) date_of_transaction, (`) account_no, (`) name_of_customer, (`) panno, (`) mobileno, (`) aggr_cash_deposit_in_lakhs, (`) aggr_cash_withdrawal_in_lakhs from query_table  order by ` ### 

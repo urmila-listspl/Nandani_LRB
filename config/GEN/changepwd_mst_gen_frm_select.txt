@@ -1,0 +1,1 @@
+select usm_code,'' old_password,'' dummy_password,usm_password,'' reenterpass,usm_entryby,to_char(usm_entrydate,'`') usm_entrydate,usm_authby,to_char(usm_authdate,'`') usm_authdate from users_mst_gen  where `=%` order by ` ### 

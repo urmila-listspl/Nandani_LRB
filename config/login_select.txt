@@ -1,0 +1,1 @@
+select localeNameStr,usm_code,usm_password,dummy_password,usm_langlocale,usm_dflttimezone,usm_lasttimezone,usm_asktimezone,usm_userstatus,usm_initials,usm_usrtype from users_mst_gen  where `=%` order by ` ### 

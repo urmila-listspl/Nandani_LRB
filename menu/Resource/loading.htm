@@ -1,0 +1,19 @@
+<html>
+<head>
+<!-- saved from url=(0014)about:internet -->
+</head>
+<body onLoad="setInterval('change()',500)">
+<script language="JavaScript" type="text/javascript">
+var str = "......";
+var seq = 0;
+
+function change() {
+	msg = str.substring(0, seq+1);
+    ddd.innerHTML = msg;
+    seq++;
+    if (seq >= str.length) seq = 0;
+}
+</script>
+<p style="font-family:Arial">Loading<span id="ddd"></span></p>
+</body>
+</html>

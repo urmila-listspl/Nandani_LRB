@@ -1,0 +1,1 @@
+select usm_initials,usm_name,usm_code,usm_usrtype,usm_brnho,usm_brncd,usm_cellno,usm_entryby,to_char(usm_entrydate,'`') usm_entrydate from users_mst_gen  where usm_initials=%usm_initials order by usm_initials ### 

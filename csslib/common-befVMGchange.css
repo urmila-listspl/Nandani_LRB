@@ -1,0 +1,206 @@
+/* Common CSS For The Project */
+.smallLabelStyle,.largeLabelStyle,.textStyle,.form_name
+{
+	background-color:#8BA6E2;border-style:none;
+	font-family:Verdana, Arial, Helvetica, sans-serif; 
+	font-size:12px;
+	text-align:right;
+	border-color:#B3BCCC;
+	width:70px;
+}
+.largeLabelStyle
+{
+	width:110px;
+}
+.textStyle
+{
+	text-align:left;
+	width:90px;
+}
+.form_name
+{	
+	font-family:Verdana, Arial, Helvetica, sans-serif; 
+	font-size:20px;
+	text-align:center;
+	width:680px;
+}
+/* Class For Form Name */
+	.form_name
+	{	
+		font-family:Verdana, Arial, Helvetica, sans-serif; 
+		font-size:20px;
+		text-align:center;
+		width:650px;
+	}
+/* Class For Properies Of Form Width ,Font Family*/
+	.form_width,.form_bgcolor,.form_headerandfooter_bgclr
+	{	
+		font-family:Verdana, Arial, Helvetica, sans-serif; 
+		width:975px;
+		text-align:center;
+	}
+/* Class For Background Color Of Header,Footer*/
+	.form_headerandfooter_bgclr
+	{	
+/*		background-color:#CCCCCC;		*//* color combination */  
+/*		background-color:#D5D5FF;		*//* 3rd color combination */
+/*		background-color:#CCB6CE;		*//* 4rd color combination */
+		background-color:#8BA6E2;		/* 5rd color combination */
+		width:800px;
+/*		background-color:#F7DEFE;		*//* 8th color combination */
+	
+	}
+/* Class For Background Color Of Form*/
+    .form_bgcolor
+	{	
+/*		background-color:#CCCCCC;		*//* color combination */
+/*		background-color:#E6E8FE;		*//* 3rd color combination */
+/*		background-color:#E8DFE9;		*//* 4th color combination */
+		background-color:#D3D9DF;		/* 5th color combination current*/
+/*		background-color:#FFEBFF;		*//* 8th color combination */
+	}
+/* Class For All Labels. Label Properties Are Font Family, Size, Alignment*/
+	label
+	{	
+		font-family:Verdana, Arial, Helvetica, sans-serif; 
+		font-size:12px;
+		text-align:right;
+	}
+/* Class For All Table Data.Table Data Properties Are  Height, Vertical Alignment, Font Family */
+	.for_tabledata_height,.for_tabledata_center,.for_tabledata_left,.for_tabledata_right
+	{
+		font-family:Verdana, Arial, Helvetica, sans-serif; 
+		height:20px;
+		vertical-align:top;
+	}
+/* Class For Table Data Horizontal Left Alignment*/
+	.for_tabledata_left
+	{	
+		text-align:left;
+	}
+/* Class For Table Data Horizontal Right Alignment*/
+	.for_tabledata_right
+	{
+		text-align:right;
+	}	
+/* Class For Text And List Item.Text And List Item Properties Are Font Family,Font Size,Height, 
+   Border Color and Width,Horizontal Alignment (Default Left Alignment)*/
+	.codenumber_property,.smallcodechar_property,.largecodechar_property
+	{	
+		font-family:Verdana, Arial, Helvetica, sans-serif; 
+		font-size:12px; 
+		height:20px ;
+		border-color: #64acd8 ; 
+		border-width: 1px ; 
+		text-align:left;
+	}
+	.nmordesc_property,.smallnmordesc_property,.amtnumber_property,.qtynumber_property,.select_property,.rgnl_nmordesc_property
+	{	
+		font-family:Verdana, Arial, Helvetica, sans-serif; 
+		font-size:12px; 
+		height:20px ;
+		border-color: #64acd8 ; 
+		border-width: 1px ; 
+		text-align:left;
+	}
+/* Class For select field for height*/
+	.selectCode_property
+	{
+	    width:150px;
+		height:100px ;
+	}
+	.rgnl_nmordesc_property
+	{
+		font-family:Mangal, Arial, Helvetica, sans-serif; 
+		font-size:10px; 	
+	}
+	
+/* Class For Number Code fields.Number Code Fields Properties Are Width,Horizontal Right Alignment */
+   .codenumber_property
+	{
+		width:65px;
+		text-align:right;
+	}
+/* Class For Small Char Code fields.Small Char. Code Fields Properties Are Width */
+	.smallcodechar_property
+	{
+	    width:100px;
+	}
+/* Class For Large Char Code fields.Large Char. Code Fields Properties Are Width */
+	.largecodechar_property
+	{
+	    width:150px;
+	}
+/* Class For Small Name,Desciption,Details Or Titles Fields. Name,Desciption,Details Or Titles Fields Properties Are Width */
+	.smallnmordesc_property
+	{
+		width:200px;
+	}
+/* Class For Name,Desciption,Details Or Titles Fields. Name,Desciption,Details Or Titles Fields Properties Are Width */
+	.nmordesc_property
+	{
+		width:300px;
+	}
+/* Class For Quantity Fields. Quantity Fields Properties Are Width,Horizontal Right Alignment */
+   .qtynumber_property
+	{
+		width:75px;
+		text-align:right;
+	}
+/* Class For Amount Fields. Amount Fields Properties Are Width,Horizontal Right Alignment */
+   .amtnumber_property
+	{
+		width:100px;
+		text-align:right;
+	}
+/* Class For Small And Large Buttons.
+Small And Large Buttons Properties Are Font Properties, Color Properties,Width,Height,Border Properties */
+	.for_smallbutton,.for_largebutton,.for_verylargebutton,.for_largebutton_rerrange,.for_largebutton_result
+	{
+		font-family:Verdana, Arial, Helvetica, sans-serif; 
+		font-size:12px;
+		font-weight:bold;
+		color:#000000;
+		background-color:#D3D9DF;
+		width:75px;
+		height:25px;
+		border:1px solid;
+		border-top-color:#696;
+		border-left-color:#696;
+		border-right-color:#363;
+		border-bottom-color:#363;
+	}
+/* Class For Large Buttons.Large Buttons width Property*/
+	.for_largebutton
+	{
+		width:125px;
+	}
+/* Class For Very Large Buttons.Large Buttons width Property*/
+	.for_verylargebutton
+	{
+		width:210px;
+	}
+	.for_test
+	{
+		width:12px;
+		height:45px;
+		border:1px solid;
+		border-color:#B1C3BE;
+	}
+	.for_largebutton_rerrange
+	{
+		width:220px;
+	}
+	.for_largebutton_result
+	{
+	     width:150px;
+	}
+	.for_space
+	{
+		width:150px;		
+	}
+	.for_readonly_fields
+	{
+	background:#E5E5E5;
+	text-transform:uppercase;
+	}

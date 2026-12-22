@@ -1,0 +1,1 @@
+delete from qurybuilddefhdr where qrybddef_tablecode=%qrybddef_tablecode ### delete from qurybuilddeftlr where table_code=%table_code and column_code=%column_code ### 

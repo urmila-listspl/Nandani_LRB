@@ -1,0 +1,1 @@
+ update rolemst_gen set rom_code = %rom_code ,rom_name = %rom_name ,rom_entby = %rom_entby ,rom_entdt = %rom_entdt ,rom_authby = %rom_authby ,rom_authdt = %rom_authdt ,rom_entrystatus = %rom_entrystatus  where rom_code=%rom_code ### 

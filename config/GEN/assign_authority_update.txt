@@ -1,0 +1,1 @@
+ update authority_dummy set auth_modulecode = %auth_modulecode  where `=%` ###  update authority_mst set aum_user = %aum_user ,aum_module = %aum_module ,aum_progtype = %aum_progtype ,aum_progcode = %aum_progcode ,aum_authstr = %aum_authstr  where aum_user=%aum_user and aum_module=%aum_module and aum_progtype=%aum_progtype and aum_progcode=%aum_progcode ### 

@@ -1,0 +1,1 @@
+select '' qry_id,'' qry_exe from querylov_mst_gen  where `=%` order by ` ### select '' qry_srno,'' qry_coltitle,'' qry_colwidth,'' qry_colallign from querylov_gen  order by ` ### 

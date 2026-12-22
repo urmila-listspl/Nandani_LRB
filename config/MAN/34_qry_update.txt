@@ -1,0 +1,1 @@
+ update queryParameter set where `=%` ###  update query_table set where `=%` ### 

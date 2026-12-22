@@ -1,0 +1,1 @@
+delete from authority_dummy where `=%` ### delete from authority_mst where aum_user=%aum_user and aum_module=%aum_module and aum_progtype=%aum_progtype and aum_progcode=%aum_progcode ### 

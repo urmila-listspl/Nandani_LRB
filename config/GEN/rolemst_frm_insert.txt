@@ -1,0 +1,1 @@
+ insert into rolemst_gen( rom_code ,rom_name ,rom_entby ,rom_entdt ,rom_authby ,rom_authdt ,rom_entrystatus  ) values( %rom_code ,%rom_name ,%rom_entby ,%rom_entdt ,%rom_authby ,%rom_authdt ,%rom_entrystatus  )  ### 

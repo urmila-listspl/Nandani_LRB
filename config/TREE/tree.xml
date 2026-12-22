@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<tree id="tree">
+	<treequery id="lonrec_history">	
+   		<query>select to_char(rph_plandate,'dd-Mon-yyyy') ||'('||rph_custcode||')' dt , rph_actiontype,level from  recoveryplantlr_lrm,recoveryplanhdr_lrm where  rpt_custcd=rph_custcode  start with rph_plandate=(select min(rph_plandate) from recoveryplanhdr_lrm) connect by nocycle  prior rph_parent=rpt_parent</query>
+		<title>Loan Recovery</title>
+ 	</treequery>
+</tree>

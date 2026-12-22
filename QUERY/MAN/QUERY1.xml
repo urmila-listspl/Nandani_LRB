@@ -1,0 +1,146 @@
+<form>
+	<title>QUERY1</title>
+	<labels>
+		<label id='lbl_PRM_ABCD_value'>PRM_ABCD Value</label>
+	</labels>
+	<gridlabels id='gridbox1'>Demo Id,Demo Name,QUERY1,gridbox1</gridlabels>
+	<gridcolumns id='gridbox1'>demoid,demoname,QUERY1,gridbox1</gridcolumns>
+	<table id='parameter_mst'>
+		<type>master</type>
+		<query>select qrpm_prmid, qrpm_prmtitle,qrpm_datatype,qrpm_colinitval,qrpm_pstoothqry from queryrept_prmtl1_gen where qrpm_prgid='QUERY1'and qrpm_qryorrpt ='Q' and qrpm_module= 'MAN' order by qrpm_dispseq</query>
+		<fields>
+			<field id='PRM_ABCD_value'>
+				<fieldquery>`</fieldquery>
+				<column_nm>mydemoid</column_nm>
+				<database>y</database>
+				<datatype>number</datatype>
+				<justify>`</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>y</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>`</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+		</fields>
+	</table>
+	<table id='QUERY1'>
+		<type>detail</type>
+		<query>select DEMOID demoid, DEMONAME demoname from DEMO
+where DEMOID = %1 </query>
+		<fields>
+			<field id='demoid'>
+				<fieldquery>`</fieldquery>
+				<column_nm>demoid</column_nm>
+				<database>n</database>
+				<datatype>number</datatype>
+				<justify>R</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>50</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='demoname'>
+				<fieldquery>`</fieldquery>
+				<column_nm>demoname</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>C</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>50</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='QUERY1'>
+				<fieldquery>`</fieldquery>
+				<column_nm>QUERY1</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='gridbox1'>
+				<fieldquery>`</fieldquery>
+				<column_nm>gridbox1</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+		</fields>
+	</table>
+</form>

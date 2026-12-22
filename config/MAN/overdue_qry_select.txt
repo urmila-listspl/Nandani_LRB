@@ -1,0 +1,1 @@
+select  (`) asondate from queryParameter  where `=%` order by ` ### select  (`) brncode, (`) schmcd, (`) acno, (`) acname, (`) cust_code, (`) sanct_amt, (`) disbdt, (`) due_date, (`) total_overdues, (`) pend_inst, (`) totostbal, (`) ledgrbal, (`) npastatus from query_table  order by ` ### 

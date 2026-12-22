@@ -1,0 +1,1 @@
+select '' usm_initials,'' usm_code,'' usm_name,'' usm_status,'' usm_prevstatus,'' usm_statusdesc,'' usm_importorupdate,'' usm_cancelorundo,'' usm_entryby,'' usm_entrydate from users_mst_gen  where usm_initials=%usm_initials and usm_code=%usm_code order by usm_initials,usm_code ### 

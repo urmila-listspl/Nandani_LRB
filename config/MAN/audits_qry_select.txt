@@ -1,0 +1,1 @@
+select  (`) 1 from queryParameter  where `=%` order by ` ### select  (`) usm_initials, (`) usm_code, (`) usm_name, (`) erh_custcode, (`) erh_regemailid, (`) erh_entryby from query_table  order by ` ### 

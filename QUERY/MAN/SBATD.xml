@@ -1,0 +1,222 @@
+<form>
+	<title>SBATD</title>
+	<labels>
+		<label id='lbl_PRM_FROMDT_value'>PRM_FROMDT Value</label>
+		<label id='lbl_PRM_TODT_value'>PRM_TODT Value</label>
+	</labels>
+	<gridlabels id='gridbox1'>A/C No,A/C Name,A/C Opening Date,SBATD,gridbox1</gridlabels>
+	<gridcolumns id='gridbox1'>acno,acname,acopendt,SBATD,gridbox1</gridcolumns>
+	<table id='parameter_mst'>
+		<type>master</type>
+		<query>select qrpm_prmid, qrpm_prmtitle,qrpm_datatype,qrpm_colinitval,qrpm_pstoothqry from queryrept_prmtl1_gen where qrpm_prgid='SBATD'and qrpm_qryorrpt ='Q' and qrpm_module= 'MAN' order by qrpm_dispseq</query>
+		<fields>
+			<field id='PRM_FROMDT_value'>
+				<fieldquery>`</fieldquery>
+				<column_nm>From Date</column_nm>
+				<database>y</database>
+				<datatype>date</datatype>
+				<justify>`</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>y</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>y</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>`</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='PRM_TODT_value'>
+				<fieldquery>`</fieldquery>
+				<column_nm>To Date</column_nm>
+				<database>y</database>
+				<datatype>date</datatype>
+				<justify>`</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>y</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>y</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>`</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+		</fields>
+	</table>
+	<table id='SBATD'>
+		<type>detail</type>
+		<query>select sbm_acno acno,sbm_acname acname,to_char(sbm_acopndt,'dd/mm/yyyy') acopendt from custodian.sbaccmstr@linktocustodian
+
+where  sbm_acopndt between 
+
+%1  and %2   
+
+union all 
+
+select tdm_acno acno,tdm_acname acname,to_char(tdm_acopndt,'dd/mm/yyyy') acopendt  from custodian.tdaccmstr@linktocustodian
+
+where  tdm_acopndt between 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%1  and %2  order by 3 asc</query>
+		<fields>
+			<field id='acno'>
+				<fieldquery>`</fieldquery>
+				<column_nm>acno</column_nm>
+				<database>n</database>
+				<datatype>number</datatype>
+				<justify>R</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>150</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='acname'>
+				<fieldquery>`</fieldquery>
+				<column_nm>acname</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>350</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='acopendt'>
+				<fieldquery>`</fieldquery>
+				<column_nm>acopendt</column_nm>
+				<database>n</database>
+				<datatype>date</datatype>
+				<justify>C</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>150</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='SBATD'>
+				<fieldquery>`</fieldquery>
+				<column_nm>SBATD</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='gridbox1'>
+				<fieldquery>`</fieldquery>
+				<column_nm>gridbox1</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+		</fields>
+	</table>
+</form>

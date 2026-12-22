@@ -1,0 +1,1 @@
+select rom_code,rom_name,rom_entby,to_char(rom_entdt,'dd/mm/yyyy') rom_entdt,rom_authby,to_char(rom_authdt,'dd/mm/yyyy') rom_authdt,rom_entrystatus from rolemst_gen  where rom_code=%rom_code order by rom_code ### 

@@ -1,0 +1,1 @@
+delete from dbbkp_hdr_gen where bkp_path=%bkp_path ### 

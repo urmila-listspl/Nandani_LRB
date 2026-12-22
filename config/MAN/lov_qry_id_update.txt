@@ -1,0 +1,1 @@
+ update querylov_mst_gen set where `=%` ###  update querylov_gen set where `=%` ### 

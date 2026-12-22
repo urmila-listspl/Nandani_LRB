@@ -1,0 +1,1 @@
+select  (`) fromdt, (`) todt, (`) famount, (`) panno from queryParameter  where `=%` order by ` ### select  (`) panno, (`) customerid, (`) custname, (`) branch, (`) scheme, (`) acno, (`) withdraw_amt, (`) total_withdraw_amount, (`) cust_type, (`) custtype from query_table  order by ` ### 

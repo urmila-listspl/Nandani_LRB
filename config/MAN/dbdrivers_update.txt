@@ -1,0 +1,1 @@
+ update dbdrivers set dbd_drivertype = %dbd_drivertype ,dbd_driverid = %dbd_driverid ,dbd_title = %dbd_title ,dbd_dblink = %dbd_dblink ,dbd_user = %dbd_user ,dbd_entdt = %dbd_entdt ,dbd_entby = %dbd_entby  where dbd_drivertype=%dbd_drivertype and dbd_driverid=%dbd_driverid ### 

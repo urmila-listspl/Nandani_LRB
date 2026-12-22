@@ -1,0 +1,328 @@
+<form>
+	<title>NPAMOVMENT</title>
+	<labels>
+		<label id='lbl_PRM_FRMDT_value'>PRM_FRMDT Value</label>
+		<label id='lbl_PRM_TODT_value'>PRM_TODT Value</label>
+		<label id='lbl_PRM_PRVSTS_value'>PRM_PRVSTS Value</label>
+		<label id='lbl_PRM_RECSTS_value'>PRM_RECSTS Value</label>
+	</labels>
+	<gridlabels id='gridbox1'>Branch Code,Scheme Code,account number,ACCOUNT NAME,PRVIOUS NPA STATUS,RECENT NPA STATUS,NPAMOVMENT,gridbox1</gridlabels>
+	<gridcolumns id='gridbox1'>BR,SCHMCD,ACNO,AC_NAME,PRV_NPSTS,REC_NPSTS,NPAMOVMENT,gridbox1</gridcolumns>
+	<table id='parameter_mst'>
+		<type>master</type>
+		<query>select qrpm_prmid, qrpm_prmtitle,qrpm_datatype,qrpm_colinitval,qrpm_pstoothqry from queryrept_prmtl1_gen where qrpm_prgid='NPAMOVMENT'and qrpm_qryorrpt ='Q' and qrpm_module= 'MAN' order by qrpm_dispseq</query>
+		<fields>
+			<field id='PRM_FRMDT_value'>
+				<fieldquery>`</fieldquery>
+				<column_nm>NAP FROM DT</column_nm>
+				<database>y</database>
+				<datatype>date</datatype>
+				<justify>`</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>y</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>y</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>`</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='PRM_TODT_value'>
+				<fieldquery>`</fieldquery>
+				<column_nm>NPA TO DT</column_nm>
+				<database>y</database>
+				<datatype>date</datatype>
+				<justify>`</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>y</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>y</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>`</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='PRM_PRVSTS_value'>
+				<fieldquery>`</fieldquery>
+				<column_nm>PREVIOUS NPA STATUS</column_nm>
+				<database>y</database>
+				<datatype>varchar</datatype>
+				<justify>`</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>y</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>y</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>`</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='PRM_RECSTS_value'>
+				<fieldquery>`</fieldquery>
+				<column_nm>CURRENT NPA STATUS</column_nm>
+				<database>y</database>
+				<datatype>varchar</datatype>
+				<justify>`</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>y</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>y</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>`</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+		</fields>
+	</table>
+	<table id='NPAMOVMENT'>
+		<type>detail</type>
+		<query>SELECT BR,SCHMCD,ACNO,HOCUST.GET_ACNAME@LINKTOHOCUST(SCHMCD,ACNO,1,BR)AC_NAME ,PRV_NPSTS,REC_NPSTS FROM (
+select BRNCODE BR,SCHMCD  ,ACNO,HOCUST.GET_NPASTATUS@LINKTOHOCUST(SCHMCD,ACNO,TO_DATE(%1 ,'DD/MM/YYYY'),1,
+BRNCODE)PRV_NPSTS, 
+HOCUST.GET_NPASTATUS@LINKTOHOCUST(SCHMCD,ACNO,TO_DATE(%1 ,'DD/MM/YYYY'),1,BRNCODE)REC_NPSTS from HOCUST.TMP_OVDTAB_HO@LINKTOHOCUST 
+where ASONDATE IN (TO_DATE(%1 ,'DD/MM/YYYY'),TO_DATE(%2 ,'DD/MM/YYYY')))
+WHERE  PRV_NPSTS !=%3   AND REC_NPSTS !=%4 </query>
+		<fields>
+			<field id='BR'>
+				<fieldquery>`</fieldquery>
+				<column_nm>BR</column_nm>
+				<database>n</database>
+				<datatype>number</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>15</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='SCHMCD'>
+				<fieldquery>`</fieldquery>
+				<column_nm>SCHMCD</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>20</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='ACNO'>
+				<fieldquery>`</fieldquery>
+				<column_nm>ACNO</column_nm>
+				<database>n</database>
+				<datatype>number</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>10</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='AC_NAME'>
+				<fieldquery>`</fieldquery>
+				<column_nm>AC_NAME</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>100</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='PRV_NPSTS'>
+				<fieldquery>`</fieldquery>
+				<column_nm>PRV_NPSTS</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>15</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='REC_NPSTS'>
+				<fieldquery>`</fieldquery>
+				<column_nm>REC_NPSTS</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>15</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='NPAMOVMENT'>
+				<fieldquery>`</fieldquery>
+				<column_nm>NPAMOVMENT</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='gridbox1'>
+				<fieldquery>`</fieldquery>
+				<column_nm>gridbox1</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+		</fields>
+	</table>
+</form>

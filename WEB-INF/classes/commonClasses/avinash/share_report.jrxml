@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="UTF-8"  ?>
+<!-- Created with iReport - A designer for JasperReports -->
+<!DOCTYPE jasperReport PUBLIC "//JasperReports//DTD Report Design//EN" "http://jasperreports.sourceforge.net/dtds/jasperreport.dtd">
+<jasperReport
+		 name="share_report"
+		 columnCount="2"
+		 printOrder="Horizontal"
+		 orientation="Landscape"
+		 pageWidth="1224"
+		 pageHeight="396"
+		 columnWidth="570"
+		 columnSpacing="0"
+		 leftMargin="42"
+		 rightMargin="42"
+		 topMargin="28"
+		 bottomMargin="28"
+		 whenNoDataType="NoPages"
+		 isTitleNewPage="false"
+		 isSummaryNewPage="false">
+	<property name="ireport.scriptlethandling" value="0" />
+	<property name="ireport.encoding" value="UTF-8" />
+	<import value="java.util.*" />
+	<import value="net.sf.jasperreports.engine.*" />
+	<import value="net.sf.jasperreports.engine.data.*" />
+
+	<parameter name="auth_cap" isForPrompting="false" class="java.lang.Integer"/>
+	<queryString><![CDATA[SELECT smm_custcode,SDT_MBRCD,Get_Rgnl_Cust_Name(smm_custcode,'R') memnm,Get_rgnl_Custadd(smm_custcode)addrs,
+(select max(NMT_NOMENTNO) from NOMINTRNR where NMT_MBRCD = SDT_MBRCD) NOMENTNO,
+SDT_CERTISSDT,SDT_SHCERTSERL,SDT_SHCERTNO,SDT_DISTNOSFROM,SDT_DISTNOSTO,SDT_NOOFSHARES,
+NVL(SDT_NOOFSHARES,0)*DF_GET_CONFVALUE('SHARE_FACEVALUE') shareamt,
+DF_RGNLIN_WORDS(NVL(SDT_NOOFSHARES,0)*DF_GET_CONFVALUE('SHARE_FACEVALUE'),1,1) amtinword,
+LTRIM(RTRIM(SDT_SHCERTSERL)) SDT_CERTSERL, SDT_ALTENTNO, SDT_BACKLOG , GET_MBRCUSTCODE(sdt_mbrcd) custcd
+FROM SHAREDTLR,SHMBRMSTR
+WHERE 1=1
+and smm_mbrcd=sdt_mbrcd and sdt_certissdt =to_date('08/10/2005','dd/mm/yyyy')
+and SDT_MBRCD in(3500,12848,12849,12850)
+ORDER BY SDT_SHCERTSERL,SDT_SHCERTNO]]></queryString>
+
+	<field name="SMM_CUSTCODE" class="java.lang.String"/>
+	<field name="SDT_MBRCD" class="java.math.BigDecimal"/>
+	<field name="MEMNM" class="java.lang.String"/>
+	<field name="ADDRS" class="java.lang.String"/>
+	<field name="NOMENTNO" class="java.math.BigDecimal"/>
+	<field name="SDT_CERTISSDT" class="java.sql.Timestamp"/>
+	<field name="SDT_SHCERTSERL" class="java.lang.String"/>
+	<field name="SDT_SHCERTNO" class="java.math.BigDecimal"/>
+	<field name="SDT_DISTNOSFROM" class="java.lang.String"/>
+	<field name="SDT_DISTNOSTO" class="java.math.BigDecimal"/>
+	<field name="SDT_NOOFSHARES" class="java.math.BigDecimal"/>
+	<field name="SHAREAMT" class="java.math.BigDecimal"/>
+	<field name="AMTINWORD" class="java.lang.String"/>
+	<field name="SDT_CERTSERL" class="java.lang.String"/>
+	<field name="SDT_ALTENTNO" class="java.math.BigDecimal"/>
+	<field name="SDT_BACKLOG" class="java.lang.String"/>
+	<field name="CUSTCD" class="java.lang.String"/>
+
+		<background>
+			<band height="0"  isSplitAllowed="true" >
+			</band>
+		</background>
+		<title>
+			<band height="0"  isSplitAllowed="true" >
+			</band>
+		</title>
+		<pageHeader>
+			<band height="0"  isSplitAllowed="true" >
+			</band>
+		</pageHeader>
+		<columnHeader>
+			<band height="0"  isSplitAllowed="true" >
+			</band>
+		</columnHeader>
+		<detail>
+			<band height="340"  isSplitAllowed="true" >
+				<staticText>
+					<reportElement
+						x="18"
+						y="126"
+						width="264"
+						height="17"
+						key="staticText-1"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[अधिकृत भाग भांडवल : ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement
+						x="18"
+						y="152"
+						width="84"
+						height="17"
+						key="staticText-2"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[शेअर सर्टिफीकेट क्रं :]]></text>
+				</staticText>
+				<staticText>
+					<reportElement
+						x="373"
+						y="152"
+						width="59"
+						height="17"
+						key="staticText-3"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[सभासद क्रं : ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement
+						x="18"
+						y="172"
+						width="84"
+						height="17"
+						key="staticText-4"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[भागधारकाचे नाव :]]></text>
+				</staticText>
+				<staticText>
+					<reportElement
+						x="18"
+						y="193"
+						width="31"
+						height="30"
+						key="staticText-5"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Top">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[पत्ता :]]></text>
+				</staticText>
+				<staticText>
+					<reportElement
+						x="18"
+						y="228"
+						width="54"
+						height="17"
+						key="staticText-6"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[हे या बँकेचे ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement
+						x="140"
+						y="228"
+						width="21"
+						height="17"
+						key="staticText-7"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[ ते  ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement
+						x="228"
+						y="228"
+						width="94"
+						height="17"
+						key="staticText-8"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[भाग क्रमांक असलेल्या  ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement
+						x="381"
+						y="228"
+						width="143"
+						height="17"
+						key="staticText-9"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[भागाचे नोंदलेले भागधारक आहेत. व त्यांनी ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement
+						x="18"
+						y="248"
+						width="125"
+						height="17"
+						key="staticText-10"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[त्यांनी  त्यावरील पूर्ण रक्कम रु. ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement
+						x="199"
+						y="248"
+						width="52"
+						height="17"
+						key="staticText-11"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[अक्षरी रुपये ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement
+						x="363"
+						y="248"
+						width="161"
+						height="17"
+						key="staticText-12"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[प्रत्येक भागावर दहा रुपये प्रमाणे बँकेचे  ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement
+						x="18"
+						y="268"
+						width="506"
+						height="17"
+						key="staticText-13"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[नियमांस अनुसरून भरलेली आहे.  म्हणून हा दाखला बँकेच्या शिक्क्यासह दिला आहे .]]></text>
+				</staticText>
+				<staticText>
+					<reportElement
+						x="18"
+						y="290"
+						width="49"
+						height="17"
+						key="staticText-14"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[दिनांक  :-]]></text>
+				</staticText>
+				<staticText>
+					<reportElement
+						x="18"
+						y="90"
+						width="422"
+						height="17"
+						key="staticText-15"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[वारस नोंद क्रं : ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement
+						x="18"
+						y="321"
+						width="196"
+						height="17"
+						key="staticText-16"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[सरव्यवस्थापक / मुख्य कार्यकारी अधिकारी ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement
+						x="214"
+						y="321"
+						width="149"
+						height="17"
+						key="staticText-17"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[संचालक ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement
+						x="363"
+						y="321"
+						width="161"
+						height="17"
+						key="staticText-18"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<text><![CDATA[संचालक ]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true" pattern="###0" isBlankWhenNull="true" evaluationTime="Now" hyperlinkType="None"  hyperlinkTarget="Self" >
+					<reportElement
+						x="432"
+						y="152"
+						width="92"
+						height="17"
+						key="textField"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<textFieldExpression   class="java.math.BigDecimal"><![CDATA[$F{SDT_MBRCD}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" pattern="###0" isBlankWhenNull="true" evaluationTime="Now" hyperlinkType="None"  hyperlinkTarget="Self" >
+					<reportElement
+						x="144"
+						y="152"
+						width="229"
+						height="17"
+						key="textField"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<textFieldExpression   class="java.math.BigDecimal"><![CDATA[$F{SDT_SHCERTNO}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="false" pattern="dd/MM/yyyy" isBlankWhenNull="false" evaluationTime="Now" hyperlinkType="None"  hyperlinkTarget="Self" >
+					<reportElement
+						x="71"
+						y="290"
+						width="100"
+						height="17"
+						key="textField"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<textFieldExpression   class="java.sql.Timestamp"><![CDATA[$F{SDT_CERTISSDT}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true" evaluationTime="Now" hyperlinkType="None"  hyperlinkTarget="Self" >
+					<reportElement
+						x="102"
+						y="152"
+						width="42"
+						height="17"
+						key="textField"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<textFieldExpression   class="java.lang.String"><![CDATA[$F{SDT_SHCERTSERL}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true" evaluationTime="Now" hyperlinkType="None"  hyperlinkTarget="Self" >
+					<reportElement
+						x="102"
+						y="172"
+						width="422"
+						height="17"
+						key="textField"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<textFieldExpression   class="java.lang.String"><![CDATA[$F{MEMNM}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true" evaluationTime="Now" hyperlinkType="None"  hyperlinkTarget="Self" >
+					<reportElement
+						x="49"
+						y="193"
+						width="475"
+						height="30"
+						key="textField"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Top">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<textFieldExpression   class="java.lang.String"><![CDATA[$F{ADDRS}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" pattern="##0.00" isBlankWhenNull="true" evaluationTime="Now" hyperlinkType="None"  hyperlinkTarget="Self" >
+					<reportElement
+						x="440"
+						y="90"
+						width="84"
+						height="17"
+						key="textField"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<textFieldExpression   class="java.math.BigDecimal"><![CDATA[$F{NOMENTNO}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" pattern="##0.00" isBlankWhenNull="true" evaluationTime="Now" hyperlinkType="None"  hyperlinkTarget="Self" >
+					<reportElement
+						x="322"
+						y="228"
+						width="59"
+						height="17"
+						key="textField"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<textFieldExpression   class="java.math.BigDecimal"><![CDATA[$F{SDT_NOOFSHARES}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" pattern="###0" isBlankWhenNull="true" evaluationTime="Now" hyperlinkType="None"  hyperlinkTarget="Self" >
+					<reportElement
+						x="161"
+						y="228"
+						width="67"
+						height="17"
+						key="textField"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<textFieldExpression   class="java.math.BigDecimal"><![CDATA[$F{SDT_DISTNOSTO}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" pattern="###0" isBlankWhenNull="true" evaluationTime="Now" hyperlinkType="None"  hyperlinkTarget="Self" >
+					<reportElement
+						x="72"
+						y="228"
+						width="68"
+						height="17"
+						key="textField"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<textFieldExpression   class="java.lang.String"><![CDATA[$F{SDT_DISTNOSFROM}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" pattern="#,##0.00" isBlankWhenNull="true" evaluationTime="Now" hyperlinkType="None"  hyperlinkTarget="Self" >
+					<reportElement
+						x="282"
+						y="126"
+						width="242"
+						height="17"
+						key="textField"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10" pdfEncoding ="Cp1252"/>
+					</textElement>
+				<textFieldExpression   class="java.lang.Integer"><![CDATA[$P{auth_cap}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" pattern="#,##0.00" isBlankWhenNull="true" evaluationTime="Now" hyperlinkType="None"  hyperlinkTarget="Self" >
+					<reportElement
+						x="143"
+						y="248"
+						width="56"
+						height="17"
+						key="textField"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<textFieldExpression   class="java.math.BigDecimal"><![CDATA[$F{SHAREAMT}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true" evaluationTime="Now" hyperlinkType="None"  hyperlinkTarget="Self" >
+					<reportElement
+						x="251"
+						y="248"
+						width="112"
+						height="17"
+						key="textField"/>
+					<box topBorder="None" topBorderColor="#000000" leftBorder="None" leftBorderColor="#000000" rightBorder="None" rightBorderColor="#000000" bottomBorder="None" bottomBorderColor="#000000"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Unicode MS" pdfFontName="Akshar.ttf" size="10"/>
+					</textElement>
+				<textFieldExpression   class="java.lang.String"><![CDATA[$F{AMTINWORD}]]></textFieldExpression>
+				</textField>
+			</band>
+		</detail>
+		<columnFooter>
+			<band height="0"  isSplitAllowed="true" >
+			</band>
+		</columnFooter>
+		<pageFooter>
+			<band height="0"  isSplitAllowed="true" >
+			</band>
+		</pageFooter>
+		<summary>
+			<band height="0"  isSplitAllowed="true" >
+			</band>
+		</summary>
+</jasperReport>

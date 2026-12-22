@@ -1,0 +1,146 @@
+CREATE TABLE CUSTMST
+(
+    CUM_CUSTCODE            VARCHAR2(40),
+    CUM_CUSTNAME            VARCHAR2(200),
+    CUM_ADDRESS             VARCHAR2(500),
+    CUM_CITY                VARCHAR2(40),
+    CUM_TALUKA              VARCHAR2(40),
+    CUM_DISTRICT            VARCHAR2(40),
+    CUM_STATE               VARCHAR2(40),
+    CUM_MOBILE              VARCHAR2(15),
+    CUM_HOMENO              VARCHAR2(20),
+    CUM_EMAIL               VARCHAR2(100),
+    CUM_DOB                 DATE,
+    CUM_IDTYPE              VARCHAR2(40),
+    CUM_IDNO                NUMBER,
+    CUM_PANNO               VARCHAR2(50),
+    CUM_MARITALSTATUS       VARCHAR2(1),
+    CUM_NMOFSPOUSE          VARCHAR2(500),
+    CUM_MOBNOOFSPOUSE       VARCHAR2(15),
+    CUM_DOBOFSPOUSE         DATE,
+    CUM_EDUQUALI            VARCHAR2(50),
+    CUM_PROFESSION          VARCHAR2(50),
+    CUM_WORKTELNO           VARCHAR2(20),
+    CUM_WORKFAXNO           VARCHAR2(50),
+    CUM_ENTBY               VARCHAR2(20),
+    CUM_ENTDT               DATE,
+    CUM_AUTHBY              VARCHAR2(20),
+    CUM_AUTHDT              DATE,
+    CUM_STATUS              VARCHAR2(1),
+    CUM_CURVERNO            NUMBER
+)
+
+CREATE TABLE CUSTTYPEMST
+(
+    CTM_CODE                VARCHAR2(40),
+    CTM_NAME                VARCHAR2(200),
+    CTM_ENTBY               VARCHAR2(20),
+    CTM_ENTDT               DATE,
+    CTM_AUTHBY              VARCHAR2(20),
+    CTM_AUTHDT              DATE,
+    CTM_STATUS              VARCHAR2(1),
+    CTM_CURVERNO            NUMBER
+)
+
+CREATE TABLE CUSTSEG
+(
+    CSG_CODE                VARCHAR2(40),
+    CSG_NAME                VARCHAR2(200),
+    CSG_ENTBY               VARCHAR2(20),
+    CSG_ENTDT               DATE,
+    CSG_AUTHBY              VARCHAR2(20),
+    CSG_AUTHDT              DATE,
+    CSG_STATUS              VARCHAR2(1),
+    CSG_CURVERNO            NUMBER
+)
+
+DROP TABLE STATEMST;
+
+CREATE TABLE STATEMST
+(
+    STM_STATCODE           VARCHAR2(40),
+    STM_STATNAME           VARCHAR2(100),
+    STM_ENTDT           DATE,
+    STM_AUTHBY          VARCHAR2(20),
+    STM_AUTHDT          DATE,
+    STM_STATUS          VARCHAR2(1),
+    STM_CURVERNO        NUMBER  
+)
+
+DROP TABLE DISTRICTMST;
+
+CREATE TABLE DISTRICTMST
+(
+    DIM_DISTCODE        VARCHAR2(40),
+    DIM_DISTNAME        VARCHAR2(100),
+    DIM_STATCODE        VARCHAR2(40),
+    DIM_ENTDT           DATE,
+    DIM_AUTHBY          VARCHAR2(20),
+    DIM_AUTHDT          DATE,
+    DIM_STATUS          VARCHAR2(1),
+    DIM_CURVERNO        NUMBER  
+)
+
+DROP TABLE TALUKAMST;
+
+CREATE TABLE TALUKAMST
+(
+    TLM_TALCODE         VARCHAR2(40),
+    TLM_TALNAME         VARCHAR2(100),
+    TLM_DISTCODE        VARCHAR2(40),
+    TLM_STATCODE        VARCHAR2(40),
+    TLM_ENTDT           DATE,
+    TLM_AUTHBY          VARCHAR2(20),
+    TLM_AUTHDT          DATE,
+    TLM_STATUS          VARCHAR2(1),
+    TLM_CURVERNO        NUMBER  
+)
+
+DROP TABLE CITYMST;
+
+CREATE TABLE CITYMST
+(
+    CTM_CITYCODE        VARCHAR2(40),
+    CTM_CITYNAME        VARCHAR2(100),
+    CTM_DISTCODE        VARCHAR2(40),
+    CTM_TALCODE         VARCHAR2(40),
+    CTM_STATCODE        VARCHAR2(40),
+    CTM_ENTBY           VARCHAR2(20),
+    CTM_ENTDT           DATE,
+    CTM_AUTHBY          VARCHAR2(20),
+    CTM_AUTHDT          DATE,
+    CTM_STATUS          VARCHAR2(1),
+    CTM_CURVERNO        NUMBER
+)
+
+DROP TABLE AREAMST;
+
+CREATE TABLE AREAMST
+(
+    ARM_AREACODE        VARCHAR2(40),
+    ARM_AREANAME        VARCHAR2(200),
+    ARM_CITYCODE        VARCHAR2(40),
+    ARM_ENTBY           VARCHAR2(20),
+    ARM_ENTDT           DATE,
+    ARM_AUTHBY          VARCHAR2(20),
+    ARM_AUTHDT          DATE,
+    ARM_STATUS          VARCHAR2(1),
+    ARM_CURVERNO        NUMBER
+)
+
+
+
+DROP TABLE COLORMST;
+
+CREATE TABLE COLORMST
+(
+    CLM_COLORCD         VARCHAR2(40),
+    CLM_COLORNM         VARCHAR2(100),
+    CLM_ENTBY           VARCHAR2(20),
+    CLM_ENTDT           DATE,
+    CLM_AUTHBY          VARCHAR2(20),
+    CLM_AUTHDT          DATE,
+    CLM_STATUS          VARCHAR2(1),
+    CLM_CURVERNO        NUMBER
+)
+

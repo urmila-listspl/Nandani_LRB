@@ -1,0 +1,1 @@
+select  (`) asondate, (`) brncode, (`) schmcd, (`) account_no from queryParameter  where `=%` order by ` ### select  (`) sbm_actype, (`) account_no, (`) brncode, (`) ac_status, (`) sbm_acopndt, (`) sbm_closedate, (`) no_of_debit, (`) total_debit, (`) no_of_credit, (`) total_credit, (`) totalcash_tr, (`) total_cash_cr, (`) tota_cash_db from query_table  order by ` ### 

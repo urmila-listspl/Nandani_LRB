@@ -1,0 +1,1 @@
+delete from defrepqrymaphdr where drqmhdr_defid=%drqmhdr_defid ### delete from datafiltermap where dfm_defid=%dfm_defid and dfm_aliasname=%dfm_aliasname ### 

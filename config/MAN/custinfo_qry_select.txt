@@ -1,0 +1,1 @@
+select  (`) custid from queryParameter  where `=%` order by ` ### select  (`) firstname from query_table  order by ` ### 

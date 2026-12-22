@@ -1,0 +1,389 @@
+<form>
+	<title>ACBAL</title>
+	<labels>
+		<label id='lbl_PRM_FRMDT_value'>PRM_FRMDT Value</label>
+		<label id='lbl_PRM_TODT_value'>PRM_TODT Value</label>
+	</labels>
+	<gridlabels id='gridbox1'>Branch Code,Scheme Code,Account No.,Name,Open Bal,Dr Amt,Cr Amt,Close Bal,ACBAL,gridbox1</gridlabels>
+	<gridcolumns id='gridbox1'>BR,SCHCODE,ACNO,CUSTNAME,OPNBAL,DR,CR,CLOSINGBAL,ACBAL,gridbox1</gridcolumns>
+	<table id='parameter_mst'>
+		<type>master</type>
+		<query>select qrpm_prmid, qrpm_prmtitle,qrpm_datatype,qrpm_colinitval,qrpm_pstoothqry from queryrept_prmtl1_gen where qrpm_prgid='ACBAL'and qrpm_qryorrpt ='Q' and qrpm_module= 'MAN' order by qrpm_dispseq</query>
+		<fields>
+			<field id='PRM_FRMDT_value'>
+				<fieldquery>`</fieldquery>
+				<column_nm>From Date</column_nm>
+				<database>y</database>
+				<datatype>date</datatype>
+				<justify>`</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>y</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>y</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>`</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='PRM_TODT_value'>
+				<fieldquery>`</fieldquery>
+				<column_nm>To Date</column_nm>
+				<database>y</database>
+				<datatype>date</datatype>
+				<justify>`</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>y</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>y</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>`</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+		</fields>
+	</table>
+	<table id='ACBAL'>
+		<type>detail</type>
+		<query>SELECT BR,SCHCODE, ACNO,CUSTNAME ,round(abs(OPNBAL)),round(abs(DR)),round(abs(CR)),round(CLOSINGBAL) FROM(
+
+
+
+select TDACCMSTR.BRNCODE BR,TDM_SCHMCODE SCHCODE, TDM_ACNO ACNO, TDM_ACNAME CUSTNAME ,
+
+
+
+hocust.GET_BALANCE@LINKTOHOCUST(TDM_SCHMCODE,TDM_ACNO,to_date(%1 ,'dd/mm/yyyy')-1,1,TDACCMSTR.BRNCODE) OPNBAL,
+
+
+
+SUM(DECODE(SIGN(OUT_AMOUNT),-1,OUT_AMOUNT,0)) DR,SUM(DECODE(SIGN(OUT_AMOUNT),1,OUT_AMOUNT,0)) CR,
+
+
+
+hocust.GET_BALANCE@LINKTOHOCUST(TDM_SCHMCODE,TDM_ACNO,to_date(%2 ,'dd/mm/yyyy'),1,TDACCMSTR.BRNCODE) CLOSINGBAL
+
+
+
+from CUSTODIAN.TDACCMSTR@LINKTOCUSTODIAN JOIN custodian.OUTPTTRNR@LINKTOCUSTODIAN ON
+
+
+
+OUT_ACNO=TDM_ACNO AND OUT_SCHMCODE=TDM_SCHMCODE AND TDACCMSTR.BRNCODE=OUTPTTRNR.BRNCODE
+
+
+
+WHERE OUT_DATE BETWEEN to_date(%1 ,'dd/mm/yyyy') AND to_date(%2 ,'dd/mm/yyyy')  AND OUT_TRNTYPE != 'NAC'
+
+
+
+GROUP BY TDACCMSTR.BRNCODE,TDM_SCHMCODE, TDM_ACNO, TDM_ACNAME , TDM_OPNBAL
+
+
+
+union
+
+
+
+select SBACCMSTR.BRNCODE BR,SBM_SCHMCODE SCHCODE, SBM_ACNO ACNO, SBM_ACNAME CUSTNAME, 
+
+
+
+hocust.GET_BALANCE@LINKTOHOCUST(SBM_SCHMCODE,SBM_ACNO,to_date(%1 ,'dd/mm/yyyy')-1,1,SBACCMSTR.BRNCODE) OPNBAL,
+
+
+
+SUM(DECODE(SIGN(OUT_AMOUNT),-1,OUT_AMOUNT,0)) DR,SUM(DECODE(SIGN(OUT_AMOUNT),1,OUT_AMOUNT,0)) CR,
+
+
+
+hocust.GET_BALANCE@LINKTOHOCUST(SBM_SCHMCODE,SBM_ACNO,to_date(%2 ,'dd/mm/yyyy'),1,SBACCMSTR.BRNCODE) CLOSINGBAL
+
+
+
+from CUSTODIAN.SBACCMSTR@LINKTOCUSTODIAN JOIN CUSTODIAN.OUTPTTRNR@LINKTOCUSTODIAN ON 
+
+
+
+OUT_ACNO=SBM_ACNO AND OUT_SCHMCODE=SBM_SCHMCODE AND SBACCMSTR.BRNCODE=OUTPTTRNR.BRNCODE
+
+
+
+WHERE OUT_DATE BETWEEN to_date(%1 ,'dd/mm/yyyy') AND to_date(%2 ,'dd/mm/yyyy') AND OUT_TRNTYPE != 'NAC'
+
+
+
+GROUP BY SBACCMSTR.BRNCODE,SBM_SCHMCODE, SBM_ACNO, SBM_ACNAME , SBM_OPNBAL)</query>
+		<fields>
+			<field id='BR'>
+				<fieldquery>`</fieldquery>
+				<column_nm>BR</column_nm>
+				<database>n</database>
+				<datatype>number</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>50</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='SCHCODE'>
+				<fieldquery>`</fieldquery>
+				<column_nm>SCHCODE</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>50</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='ACNO'>
+				<fieldquery>`</fieldquery>
+				<column_nm>ACNO</column_nm>
+				<database>n</database>
+				<datatype>number</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>50</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='CUSTNAME'>
+				<fieldquery>`</fieldquery>
+				<column_nm>CUSTNAME</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>100</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='OPNBAL'>
+				<fieldquery>`</fieldquery>
+				<column_nm>OPNBAL</column_nm>
+				<database>n</database>
+				<datatype>number</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>100</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='DR'>
+				<fieldquery>`</fieldquery>
+				<column_nm>DR</column_nm>
+				<database>n</database>
+				<datatype>number</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>100</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='CR'>
+				<fieldquery>`</fieldquery>
+				<column_nm>CR</column_nm>
+				<database>n</database>
+				<datatype>number</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>100</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='CLOSINGBAL'>
+				<fieldquery>`</fieldquery>
+				<column_nm>CLOSINGBAL</column_nm>
+				<database>n</database>
+				<datatype>number</datatype>
+				<justify>L</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>100</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='ACBAL'>
+				<fieldquery>`</fieldquery>
+				<column_nm>ACBAL</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id='gridbox1'>
+				<fieldquery>`</fieldquery>
+				<column_nm>gridbox1</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>`</case_restriction>
+				<enabled>n</enabled>
+				<max_length>`</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>`</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>`</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+		</fields>
+	</table>
+</form>

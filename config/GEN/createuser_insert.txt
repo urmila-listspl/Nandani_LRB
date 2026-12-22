@@ -1,0 +1,1 @@
+ insert into users_mst_gen( usm_initials ,usm_code ,usm_name ,usm_status ,usm_prevstatus ,usm_entryby ,usm_entrydate  ) values( %usm_initials ,%usm_code ,%usm_name ,%usm_status ,%usm_prevstatus ,%usm_entryby ,%usm_entrydate  )  ### 

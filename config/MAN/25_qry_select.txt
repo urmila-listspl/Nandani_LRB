@@ -1,0 +1,1 @@
+select  (`) fromdate, (`) todate, (`) brncode from queryParameter  where `=%` order by ` ### select  (`) exchange_date, (`) entry_type, (`) from_user, (`) to_user, (`) exchange_amount from query_table  order by ` ### 

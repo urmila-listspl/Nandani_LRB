@@ -1,0 +1,1 @@
+select  (`) fdate, (`) tdate, (`) soq_cbsacno from queryParameter  where `=%` order by ` ### select  (`) out_date, (`) mobileno, (`) message from query_table  order by ` ### 

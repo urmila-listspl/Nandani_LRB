@@ -1,0 +1,1 @@
+ insert into users_mst_gen( usm_code ,usm_password ,usm_entryby ,usm_entrydate ,usm_authby ,usm_authdate  ) values( %usm_code ,%usm_password ,%usm_entryby ,%usm_entrydate ,%usm_authby ,%usm_authdate  )  ### 

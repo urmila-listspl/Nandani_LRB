@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<lov id="LRB_LOV"> 
+	<lovquery id="selectfunct">
+		<query>select sf_funcname,sf_descr from std_funct where sf_type = %1 order by 1</query>
+		<colhead>Function Name,Description</colhead>
+		<colwidth>200,300</colwidth>
+		<colalign>left,left</colalign> 
+	</lovquery>  
+	<lovquery id="commonlov">
+		<query>select distinct %1 col1 from %2 order by 1</query>
+		<colhead>Help</colhead>
+		<colwidth>400</colwidth>
+		<colalign>left</colalign> 
+	</lovquery>
+	<lovquery id="commondatelov">
+		<query>select distinct to_char(%1,'dd/mm/yyyy') col1 from %2 order by 1</query>
+		<colhead>Help</colhead>
+		<colwidth>400</colwidth>
+		<colalign>left</colalign> 
+	</lovquery>	
+	<lovquery id="username">
+		<query>select USM_CODE ,USM_NAME from USERS_MST_GEN order by  USM_CODE</query>
+		<colhead>Code, Name</colhead>
+		<colwidth>150,250</colwidth>
+		<colalign>left,left</colalign> 
+	</lovquery>
+	<lovquery id="tableshow">
+		<query>%1</query>
+		<colhead>Table Code,Table Name,Type</colhead>
+		<colwidth>100,100,75</colwidth>
+		<colalign>left,left,left</colalign> 
+		<lovHeightWidth>350,300</lovHeightWidth>
+	</lovquery>
+	<lovquery id="singqryid">
+		<query>select drqmhdr_defid,drqmhdr_defname,drqmhdr_aliasname from defrepqrymaphdr order by  drqmhdr_defid</query>
+		<colhead>Code,Name,Alias</colhead>
+		<colwidth>110,150,150</colwidth>
+		<colalign>left,left,left</colalign>
+		<lovHeightWidth>400,440</lovHeightWidth> 
+	</lovquery>
+	<lovquery id="qrydefid">
+		<query>select qrybddef_tablecode, qrybddef_tablename,qrybddef_aliastablename from qurybuilddefhdr  where qrybddef_tabletype = 'Q' order by qrybddef_tablecode</query>
+		<colhead>Code,Name,Alias</colhead>
+		<colwidth>75,140,140</colwidth>
+		<colalign>left,left,left</colalign> 
+	</lovquery>
+	<lovquery id="qrytablecode">
+		<query>select qrybddef_tablecode,qrybddef_aliastablename, qrybddef_tablename,qrybddef_tabletype from qurybuilddefhdr where qrybddef_tabletype != 'Q' order by qrybddef_tablecode</query>
+		<colhead>Code,Alias,Name,Type</colhead>
+		<colwidth>0,150,150,50</colwidth>
+		<colalign>left,left,left,left</colalign> 
+		<lovHeightWidth>400,380</lovHeightWidth> 
+	</lovquery>
+	<lovquery id="qrytablenm">
+		<query>select qrybddef_tablecode,qrybddef_tablecode,qrybddef_aliastablename, qrybddef_tablename,qrybddef_tabletype from qurybuilddefhdr order by 1,2</query>
+		<colhead>Code,Code,Alias,Name,Type</colhead>
+		<colwidth>0,0,100,200,50</colwidth>
+		<colalign>left,left,left,50</colalign> 
+		<lovHeightWidth>400,380</lovHeightWidth>
+	</lovquery>
+	<lovquery id="abvtablenmqry">
+		<query>select table_code,((select qrybddef_aliastablename from qurybuilddefhdr where qrybddef_tablecode=table_code) ||'.'||column_code) alias, column_name title
+from qurybuilddeftlr where instr(%1 , ','||table_code||',') !=0 and column_name is not null </query>
+		<colhead>Table Code,Data Column,Column Title</colhead>
+		<colwidth>0,0,200</colwidth>
+		<colalign>left,left,left</colalign> 
+		<lovHeightWidth>400,240</lovHeightWidth> 
+	</lovquery>
+	<lovquery id="jointablenmqry">
+		<query>select table_code,((select qrybddef_aliastablename from qurybuilddefhdr where qrybddef_tablecode=table_code) ||'.'||column_code) alias, column_name title
+				 from qurybuilddeftlr where table_code =%1 and column_name is not null</query>
+		<colhead>Table Code,Data Column,Column Title</colhead>
+		<colwidth>0,0,200</colwidth>
+		<colalign>left,left,left</colalign> 
+		<lovHeightWidth>400,240</lovHeightWidth> 
+	</lovquery>
+	<lovquery id="dobtabcol">
+		<query>select table_code,column_code,((select qrybddef_aliastablename from qurybuilddefhdr where qrybddef_tablecode=table_code) ||'.'||column_code) datacolumn,column_alias alias,column_name title from qurybuilddeftlr where column_name is not null and instr(%1 ,','||table_code||',')!=0 order by 3</query>
+		<colhead>Table Code,Column Code,Data Column,Alias,Title</colhead>
+		<colwidth>0,0,0,150,150</colwidth>
+		<colalign>left,left,left,left,left</colalign> 
+		<lovHeightWidth>400,340</lovHeightWidth>
+	</lovquery>
+	<lovquery id="dobtabfilcol">
+		<query>select table_code,column_code,((select qrybddef_aliastablename from qurybuilddefhdr where qrybddef_tablecode=table_code) ||'.'||column_code) datacolumn,column_alias,column_name title from qurybuilddeftlr where column_name is not null and instr(%1 ,','||table_code||',')!=0 order by 3</query>
+		<colhead>Table Code,Column Code,Data Column,Alias,Title</colhead>
+		<colwidth>0,0,0,180,180</colwidth>
+		<colalign>left,left,left,left,left</colalign> 
+		<lovHeightWidth>400,390</lovHeightWidth>
+	</lovquery>
+	<lovquery id="dobtabfiltercol">
+		<query>select drqm_tablecode,drqm_colomncode,drqm_cealiascode ,drqm_cename from defrepqrymaptlr where drqm_defid=%1 and nvl(drqm_select,'N')='Y' and nvl(drqm_fieldtype , 'N')='DC' order by drqm_cealiascode</query>
+		<colhead>Table Code,Column Code,Data Column,Title</colhead>
+		<colwidth>0,0,250,250</colwidth>
+		<colalign>left,left,left,left</colalign> 
+	</lovquery>
+	<lovquery id="expressiondata">
+		<query>select drqm_tablecode,drqm_colomncode,drqm_expression,drqm_cealiascode,drqm_fieldalias,drqm_cename from  defrepqrymaptlr where nvl(drqm_fieldtype,'N') ! = 'DC' and drqm_defid = %1 and nvl(drqm_select , 'N')='Y' order by drqm_cealiascode</query>
+		<colhead>Table Code ,Column Code,Expression,Expression Name,Alias,Title</colhead>
+		<colwidth>0,0,100,0,100,100</colwidth>
+		<colalign>left,left,left,100,left,left</colalign> 
+		<lovHeightWidth>400,340</lovHeightWidth>
+	</lovquery>
+	<lovquery id="aggregatedata">
+		<query>%1</query>
+		<colhead>Aggregate Function</colhead>
+		<colwidth>250</colwidth>
+		<colalign>left</colalign> 
+	</lovquery>
+	<lovquery id="groupsets">
+		<query>select drqm_cename , drqm_cealiascode from defrepqrymaptlr where drqm_defid=%1 and nvl(drqm_alsogrpfld,'N')='Y' order by drqm_cename</query>
+		<colhead>Title , Data Column</colhead>
+		<colwidth>150,0</colwidth>
+		<colalign>left,left</colalign> 
+		<lovHeightWidth>350,180</lovHeightWidth>
+	</lovquery>
+	<lovquery id="driverlov">
+		<query>select dbd_driverid, dbd_title from dbdrivers where dbd_drivertype=%1 order by dbd_driverid</query>
+		<colhead>Driver ID, Driver Title</colhead>
+		<colwidth>100, 200</colwidth>
+		<colalign>left, left</colalign> 
+		<lovHeightWidth>350,330</lovHeightWidth>
+	</lovquery>
+	<lovquery id="dblinks_lov">
+		<query>select db_link,username,host from all_db_links where owner = (select user from dual) order by db_link</query>
+		<colhead>Link Name,User Name,HOST</colhead>
+		<colwidth>150,100,200</colwidth>
+		<colalign>left,left,left</colalign> 
+	</lovquery>
+	<lovquery id="sf_driverlov">
+		<query>select dbd_driverid,dbd_title from dbdrivers  order by dbd_driverid</query>
+		<colhead>Driver ID ,Driver Title</colhead>
+		<colwidth>100,250</colwidth>
+		<colalign>left,left</colalign> 
+	</lovquery>
+	
+	<lovquery id="schemeqry">
+		<query>select SMP_CODE, SMP_NAME from HOCUST.SCHEMPRMR</query>
+		<colhead>Code,Name</colhead>
+		<colwidth>100,250</colwidth>
+		<colalign>left,left</colalign> 
+	</lovquery>
+
+	<height>30</height>
+   	<width>20</width>
+  	<xpos>0</xpos>
+   	<ypos>0</ypos>   
+<lovquery id="brnqry">
+<query>select abm_brncd,abm_brname from poly.abbbrmstr where abm_brncd != 0</query>
+<colhead> BRANCH CODE,BRANCH NAME</colhead>
+<colwidth>100,150</colwidth>
+<colalign>left,left</colalign>
+</lovquery>
+<lovquery id="userlov">
+<query>select usm_code, usm_name from poly.usersmstr</query>
+<colhead> USER CODE,USER NAME</colhead>
+<colwidth>100,250</colwidth>
+<colalign>left,left</colalign>
+</lovquery>
+<lovquery id="usercodelov">
+<query>select usm_code from poly.usersmstr</query>
+<colhead> USER TITLE</colhead>
+<colwidth>100</colwidth>
+<colalign>left</colalign>
+</lovquery>
+</lov>

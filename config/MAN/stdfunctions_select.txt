@@ -1,0 +1,1 @@
+select '' userentryby,sf_type,sf_funcname,sf_dbdriver,'' dbd_title,sf_descr,sf_curstatus,sf_arguments,sf_details,sf_usage,to_char(sf_entdt,'dd/mm/yyyy') sf_entdt,sf_entby from std_funct  where sf_funcname=%sf_funcname order by sf_funcname ### 

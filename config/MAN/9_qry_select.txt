@@ -1,0 +1,1 @@
+select  (`) custcd, (`) asondate from queryParameter  where `=%` order by ` ### select  (`) brncode, (`) schmcode, (`) acno, (`) custcd, (`) acname, (`) asondate, (`) remarks, (`) npastatus from query_table  order by ` ### 

@@ -1,0 +1,1 @@
+ update users_mst_gen set usm_code = %usm_code ,usm_password = %usm_password ,usm_entryby = %usm_entryby ,usm_entrydate = %usm_entrydate ,usm_authby = %usm_authby ,usm_authdate = %usm_authdate  where `=%` ### 

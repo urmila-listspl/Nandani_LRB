@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<form>
+	<title> Tax Parameter </title>
+	<labels>
+        <label id="lbl_qrdf_module">Module ID</label>
+	    <label id="lbl_module">Module Description</label>
+	    <label id="llbl_query_id">Query ID</label>
+	    <label id="lbl_query_desc">Query Description</label>
+	</labels>
+	<dynalables>ô</dynalables>
+	<gridlabels>ô</gridlabels>
+	<table id="copy_other">
+	<type>master</type>
+	<query>ô</query>
+	<fields>
+	<field id="module">
+		    <fieldquery>select mpg_desc from module_prm_gen  where mpg_code= %1 </fieldquery>
+		    	<column_nm>module</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>u</case_restriction>
+				<enabled>y</enabled>
+				<max_length>20</max_length>
+				<lowest_value>ô</lowest_value>
+				<highest_value>ô</highest_value>
+				<required>y</required>
+				<format_mask>ô</format_mask>
+				<initial_value>ô</initial_value>
+				<isa_code_field>y</isa_code_field>
+				<not_allowed_char>~! @$%*^</not_allowed_char>
+				<separate_validation_function>ô</separate_validation_function>
+				<lovname>GEN_LOV</lovname>
+				<lovqry>moduleName</lovqry>
+				<column_mapping>module,module_desc</column_mapping>			
+				<lovreqd>y</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>ô</copy_value_from>
+			</field>
+			<field id="module_desc">
+			    <fieldquery>ô</fieldquery>
+			  	<column_nm>module_desc</column_nm>
+				<database>y</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>m</case_restriction>
+				<enabled>y</enabled>
+				<max_length>100</max_length>
+				<lowest_value>ô</lowest_value>
+				<highest_value>ô</highest_value>
+				<required>y</required>
+				<format_mask>ô</format_mask>
+				<initial_value>ô</initial_value>
+				<isa_code_field>n</isa_code_field>
+				<not_allowed_char>~!@$%*^</not_allowed_char>
+				<separate_validation_function>ô</separate_validation_function>
+				<lovname>ô</lovname>
+				<lovqry>ô</lovqry>
+				<column_mapping>ô</column_mapping>			
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>ô</copy_value_from>
+			</field>
+    	<field id="query_id">
+			    <fieldquery>select  qrdf_desc from queryrept_defmst_gen where qrdf_prgid=%1 </fieldquery>
+		    	<column_nm>query_id</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>u</case_restriction>
+				<enabled>y</enabled>
+				<max_length>200</max_length>
+				<lowest_value>ô</lowest_value>
+				<highest_value>ô</highest_value>
+				<required>y</required>
+				<format_mask>ô</format_mask>
+				<initial_value>ô</initial_value>
+				<isa_code_field>y</isa_code_field>
+				<not_allowed_char>~! @$%*^</not_allowed_char>
+				<separate_validation_function>ô</separate_validation_function>
+				<lovname>GEN_LOV</lovname>
+				<lovqry>queryrept_defmst_gen_qid</lovqry>
+				<column_mapping>query_id,query_desc</column_mapping>			
+				<lovreqd>y</lovreqd>
+				<primary_key>y</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>ô</copy_value_from>
+			</field>
+			<field id="query_desc">
+		        <fieldquery>ô</fieldquery>
+				<column_nm>query_desc</column_nm>
+				<database>n</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>m</case_restriction>
+				<enabled>n</enabled>
+				<max_length>ô</max_length>
+				<lowest_value>ô</lowest_value>
+				<highest_value>ô</highest_value>
+				<required>y</required>
+				<format_mask>ô</format_mask>
+				<initial_value>ô</initial_value>
+				<isa_code_field>n</isa_code_field>
+				<not_allowed_char>~`!@#$%^*{}</not_allowed_char>
+				<separate_validation_function>ô</separate_validation_function>
+				<lovname>ô</lovname>
+				<lovqry>ô</lovqry>
+				<column_mapping>ô</column_mapping>			
+				<lovreqd>y</lovreqd>
+				<primary_key>ô</primary_key>
+				<save_required>n</save_required>
+				<copy_value_from>ô</copy_value_from>
+			</field>
+		  </fields>
+	  </table>
+   </form>

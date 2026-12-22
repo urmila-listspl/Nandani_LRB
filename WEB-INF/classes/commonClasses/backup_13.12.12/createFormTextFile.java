@@ -1,0 +1,289 @@
+package commonClasses;
+import java.lang.*;
+import java.beans.*;
+import java.sql.*;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.FileReader;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+import org.w3c.dom.NamedNodeMap;
+import javax.xml.transform.*;
+import javax.xml.transform.dom.*;
+import javax.xml.transform.stream.*;
+
+public class createFormTextFile
+{
+    public static String writeFormTextFile(String path,String xmlName)throws Exception
+   {
+	   try
+	   {
+			String textFileName=path+xmlName.replaceAll(".xml","_text.txt");
+			String insertFileName=path+xmlName.replaceAll(".xml","_insert.txt");
+			String updateFileName=path+xmlName.replaceAll(".xml","_update.txt");
+			String selectFileName=path+xmlName.replaceAll(".xml","_select.txt");
+			File textFileObject = new File(textFileName);
+			File insertFileObject = new File(insertFileName);
+			File updateFileObject = new File(updateFileName);
+			File selectFileObject = new File(selectFileName);
+			FileWriter fileWriterObject=new FileWriter(textFileObject);
+			FileWriter insertWriterObject=new FileWriter(insertFileObject);
+			FileWriter updateWriterObject=new FileWriter(updateFileObject);
+			FileWriter selectWriterObject=new FileWriter(selectFileObject);
+			String tableNames="";
+			String strText="";
+		  //       System.out.println("NM "+name.item(0).getNodeValue());
+			String xmlFileName=path+xmlName;
+
+			DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+			DocumentBuilder db = dbf.newDocumentBuilder();
+			Document doc = db.parse(xmlFileName);
+			doc.getDocumentElement().normalize();
+			Node item = doc.getChildNodes().item(0);
+			NodeList employeeNodeList = doc.getElementsByTagName(item.getNodeName());
+			NodeList list = doc.getElementsByTagName("*");
+			String xmlArrary[]=new String[list.getLength()];
+			String xmlString="";
+			int tableCount=0;
+			int tblcnt=0;
+			//System.out.println(list.getLength());
+			int i;
+			String fieldNames[]=new String[list.getLength()]; // for field names list
+			String saveRequired[]=new String[list.getLength()]; // for saveRequired property array of each field
+			String primarykeyFields[]=new String[list.getLength()]; // for primarykeyFields property array of each table
+			String foreignkeyFields[]=new String[list.getLength()]; // for foreignkeyFields property array of each table
+			String database[]=new String[list.getLength()];
+			String fieldQuerys[]=new String[list.getLength()];
+			String mapFiedls[]=new String[list.getLength()];
+			String columnNames[]=new String[list.getLength()];
+			int fieldCnt=0;
+			for (i=0; i<list.getLength(); i++)
+			 {
+				 // Get element
+				 Element element = (Element)list.item(i);
+				 Node textNode = list.item(i).getFirstChild();
+				 String tag=element.getTagName().trim();
+				 String id=element.getAttribute("id").trim();
+				 String value=textNode.getNodeValue().trim();
+				 strText="$"+tag.trim()+"$";
+				 if(!id.equals("\r\n")  && !id.equals("") && !id.equals(null))
+				 {
+					 strText=strText+id;
+					 xmlArrary[i]=tag;
+					 if(tag.equals("table"))
+					 {
+						 tableCount++;
+						 tblcnt=tableCount-1;
+						 tableNames=tableNames+id+",";
+						 fieldNames[tblcnt]=id;
+						 database[tblcnt]=id;
+						 saveRequired[tblcnt]=id;
+					 }
+					if(tag.equals("field"))
+					 {
+					 	fieldNames[tblcnt]=fieldNames[tblcnt]+","+id;
+					 }
+				 }
+				 if(value.equals("ô"))
+				 {
+					 value="`";
+				 }
+				 if(!value.equals("\r\n") && !value.equals("") && !value.equals(null))
+				 {
+					 strText=strText+value+"@";
+				 }
+				 if(tag.equals("fieldquery"))
+				 {
+				 	 fieldQuerys[tblcnt]=fieldQuerys[tblcnt]+"#"+value;
+				 }
+				 if(tag.equals("fieldquery_map"))
+				 {
+				 	 mapFiedls[tblcnt]=mapFiedls[tblcnt]+"#"+value;
+				 }
+				 if(tag.equals("database"))
+				 {
+					 if(value.equals(null))
+					 {
+						 value="n";
+					 }
+				 	 database[tblcnt]=database[tblcnt]+","+value;
+				 }
+				 if(tag.equals("column_nm"))
+				 {
+				 	 columnNames[tblcnt]=columnNames[tblcnt]+","+value;
+				 }
+				 if(tag.equals("save_required"))
+				 {
+					 if(value.equals(null))
+					 {
+						 value="n";
+					 }
+					 saveRequired[tblcnt]=saveRequired[tblcnt]+","+value;
+				 }
+				 if(tag.equals("primary_key_fields"))
+				 {
+					 if(value.equals(null))
+					 {
+						 value="`";
+					 }
+					 primarykeyFields[tblcnt]=value;
+				 }
+				 if(tag.equals("foreign_key_fields"))
+				 {
+					 if(value.equals(null))
+					 {
+						 value="`";
+					 }
+					 foreignkeyFields[tblcnt]=value;
+				 }
+				 fileWriterObject.write(strText);
+			 }
+			String tableArray[]=tableNames.split(",");
+			String insertQuery[]=new String[tableArray.length];
+			String updateQuery[]=new String[tableArray.length];
+			String selectQuery[]=new String[tableArray.length];
+			for(i=0;i<tableArray.length;i++)
+			{
+//				System.out.println(" primarykeyFields "+primarykeyFields[i]);
+				String fieldName[]=primarykeyFields[i].split(",");
+				for(int j=0;j<fieldName.length;j++)
+				{
+					String cond=fieldName[j]+"="+"%"+fieldName[j];
+//					System.out.println(" cond "+cond);
+					primarykeyFields[i]=primarykeyFields[i].replaceAll(fieldName[j],cond);
+				}
+				primarykeyFields[i]=" where "+primarykeyFields[i].replaceAll(","," and ");
+//				System.out.println(" primarykeyFields "+primarykeyFields[i]);
+			}
+			for(i=0;i<tableArray.length;i++)
+			{
+//				System.out.println(" foreignkeyFields "+foreignkeyFields[i]);
+				if(!foreignkeyFields[i].equals("`"))
+				{
+					int len=0;
+					foreignkeyFields[i]=foreignkeyFields[i]+",";
+					String fieldName[]=foreignkeyFields[i].split(",");
+					String tableName=tableArray[i];
+					for(int j=0;j<fieldName.length;j++)
+					{
+					    String cond="";
+						if(fieldName[j].indexOf(tableName+".")!=-1)
+						{
+					        cond=fieldName[j].replace(tableName+".","");
+						}
+						if(fieldName[j].indexOf(tableArray[i-1]+".")!=-1)
+						{
+					        cond=cond.replace(tableArray[i-1]+".","%");
+						}
+						foreignkeyFields[i]=foreignkeyFields[i].replaceAll(fieldName[j],cond);
+						//System.out.println(" foreignkeyFields========== "+foreignkeyFields[i]);
+					}
+					//System.out.println(" foreignkeyFields[i] "+foreignkeyFields[i]);
+					foreignkeyFields[i]=foreignkeyFields[i].substring(0,foreignkeyFields[i].length()-1);
+					if(foreignkeyFields[i].indexOf(",")!=-1)
+					{
+						foreignkeyFields[i]=" where "+foreignkeyFields[i].replaceAll(","," and ");
+					}
+					else
+					{
+						foreignkeyFields[i]=" where "+foreignkeyFields[i];
+					}
+				}
+				else
+				{
+					foreignkeyFields[i]="";
+				}
+			}
+			System.out.println(" tableArray.length"+tableArray.length);
+			for(i=0;i<tableArray.length;i++)
+			{
+				//System.out.println(" table Name "+tableArray[i]);
+				if(database[i].length()>0)
+				{
+					String fieldArray[]=fieldNames[i].split(",");
+					String columnArray[]=columnNames[i].split(",");
+					String fieldQuerysArrary[]=fieldQuerys[i].split("#");
+					String mapFiedlsArray[]=mapFiedls[i].split("#");
+					String fieldValues="";
+					String saveRequiredArray[]=saveRequired[i].toLowerCase().split(",");
+					String databaseArray[]=database[i].toLowerCase().split(",");
+					selectQuery[i]="select ";
+					insertQuery[i]=" insert into "+tableArray[i]+"( ";
+					updateQuery[i]=" update "+tableArray[i]+" set ";
+					fieldCnt=0;
+					for(int j=1;j<fieldArray.length-1;j++)
+					{
+						if(databaseArray[j].equals("y"))
+						{
+							    if(columnArray[j].equals(fieldArray[j]))
+							    {
+									selectQuery[i]=selectQuery[i]+columnArray[j]+",";
+								}
+								else
+								{
+									selectQuery[i]=selectQuery[i]+columnArray[j]+" "+fieldArray[j]+",";
+								}
+						}
+						else
+						{
+							    String fieldValue="''";
+							    for(int mapFiledsCnt=0;mapFiledsCnt<mapFiedlsArray.length-1;mapFiledsCnt++)
+							    {
+									if(mapFiedlsArray[mapFiledsCnt].equals(fieldArray[j]))
+									{
+										fieldValue=" ("+fieldQuerysArrary[mapFiledsCnt]+")";
+										break;
+									}
+								}
+							    selectQuery[i]=selectQuery[i]+fieldValue+" "+fieldArray[j]+",";
+						}
+						//System.out.println(" saveRequiredArray[j] "+saveRequiredArray[j]);
+						if(!saveRequiredArray[j].equals(null) && saveRequiredArray[j].equals("y"))
+						{
+								insertQuery[i]=insertQuery[i]+columnArray[j]+" ,";
+								if(fieldValues.equals(null))
+								{
+									fieldValues="%"+fieldArray[j]+" ";
+								}
+								else
+								{
+									fieldValues=fieldValues+","+"%"+fieldArray[j]+" ";
+								}
+								updateQuery[i]=updateQuery[i]+columnArray[j]+" = %"+fieldArray[j]+" ,";
+						}
+					}
+					int len=insertQuery[i].length()-1;
+					insertQuery[i]=insertQuery[i].substring(0,len)+" ) values( "+fieldValues+ " ) "+"###";
+					len=updateQuery[i].length()-1;
+					updateQuery[i]=updateQuery[i].substring(0,len)+primarykeyFields[i]+" ### ";
+					len=selectQuery[i].length()-1;
+					selectQuery[i]=selectQuery[i].substring(0,len);
+					insertWriterObject.write(insertQuery[i]);
+					updateWriterObject.write(updateQuery[i]);
+					if(i!=0)
+					{
+						selectQuery[i]=selectQuery[i]+foreignkeyFields[i]+" ### ";
+					}
+					else
+					{
+						selectQuery[i]=selectQuery[i].substring(0,len)+primarykeyFields[i]+" ### ";
+					}
+					selectWriterObject.write(selectQuery[i]);
+				}
+			}
+         	fileWriterObject.close();
+         	insertWriterObject.close();
+         	updateWriterObject.close();
+         	selectWriterObject.close();
+      }
+      catch (Exception e)
+      {
+        throw new Exception("Error in createFormTextFile  "+e.toString());
+      }
+   return "sucess";
+   }
+}

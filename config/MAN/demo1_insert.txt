@@ -1,0 +1,1 @@
+ insert into demo( demoid ,demoname  ) values( %demoid ,%demoname  )  ###  insert into demotlr( dt_id ,dt_details  ) values( %dt_id ,%dt_details  )  ### 

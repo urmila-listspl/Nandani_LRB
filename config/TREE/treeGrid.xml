@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<treeGrid>
+	<treeGridQuery id="test">	
+   		<query>select level,CODE, NAME, PAR_CODE from TEST_BLOB start with par_code is null connect by prior code=par_code order siblings by code</query>
+ 	</treeGridQuery>
+	<treeGridQuery id="audt_typ">	
+	<query>select level,adt_batchcd,adt_audithead,adt_hradrowno,df_get_col_value(adt_batchcd,adt_audithead,adt_hradrowno) treecol ,adt_parameter,adt_pararowno,adt_severity,adt_complstatus,to_char(adt_complduedt,'dd/mm/yyyy')adt_complduedt,adt_complentby, adt_complremark,adt_value1,adt_value2,adt_value3,adt_value4,adt_value5,adt_value6,adt_value7,adt_value8,adt_value9,adt_value10,adt_value11,adt_value12,adt_value13,adt_value14,adt_value15,adt_value16,adt_value17,adt_value18,adt_value19,adt_value20,adt_value21,adt_value22,adt_value23,adt_value24,adt_value25 from audit_data where  adt_batchcd=%1 start with  adt_parent1=%2  connect by  prior adt_audithead=adt_parent1 and prior adt_hradrowno=adt_parent1rowno order siblings by adt_audithead,adt_hradrowno</query> 
+ 	</treeGridQuery>
+	
+	<treeGridQuery id="product">	
+   		<query>select level,prm_modelcode, prm_modelname from productmstr start with prm_modelcode is null connect by prior code=prm_modelcode order siblings by code</query>
+ 	</treeGridQuery>
+	
+	<treeGridQuery id="category">	
+   		<query>select level,CODE, NAME, PAR_CODE from TEST_BLOB start with par_code is null connect by prior code=par_code order siblings by code</query>
+ 	</treeGridQuery>
+	
+	<treeGridQuery id="wcc">	
+   		<query>select level,CODE, NAME, PAR_CODE from TEST_BLOB start with par_code is null connect by prior code=par_code order siblings by code</query>
+ 	</treeGridQuery>
+	
+</treeGrid>

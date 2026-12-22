@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<form>
+	<framework_version>1</framework_version>
+	<tree>`</tree>
+	<title>Scheme Details</title>
+	<table id="queryParameter">
+	<type>master</type>
+	<query>`</query>
+	<database_block>n</database_block>
+	<primary_key_fields>`</primary_key_fields>
+	<foreign_key_fields>`</foreign_key_fields>
+	<autoAddNewRow>n</autoAddNewRow>
+	<deleteAllow>n</deleteAllow>
+	<deleteValidateQuery>`</deleteValidateQuery>
+	<modifyValidateQuery>`</modifyValidateQuery>
+	<exportDataToPdf>n</exportDataToPdf>
+	<exportDataToExcel>y</exportDataToExcel>
+	<attachFilter>y</attachFilter>
+	<attachSearch>n</attachSearch>
+	<sortAllow>y</sortAllow>
+	<enablePaging>y</enablePaging>
+	<fields>
+		<field id="code">
+			<fieldquery>`</fieldquery>
+			<fieldquery_map>`</fieldquery_map>
+			<populateQuery>`</populateQuery>
+			<mapToField>`</mapToField>
+			<divObject>`</divObject>
+			<prompt_id>lbl_code</prompt_id>
+			<prompt>Scheme Code</prompt>
+			<localePromptId>`</localePromptId>
+			<database>n</database>
+			<column_nm>code</column_nm>
+			<datatype>varchar</datatype>
+			<justify>null</justify>
+			<case_restriction>m</case_restriction>
+			<enabled>y</enabled>
+			<visible>y</visible>
+			<min_length>`</min_length>
+			<max_length>`</max_length>
+			<lowest_value>`</lowest_value>
+			<highest_value>`</highest_value>
+			<required>`</required>
+			<format_mask>`</format_mask>
+			<initial_value>`</initial_value>
+			<isa_code_field>`</isa_code_field>
+			<not_allowed_char>`</not_allowed_char>
+			<lovname>LRB_LOV</lovname>
+			<lovqry>schemeqry</lovqry>
+			<column_mapping>code</column_mapping>
+			<lovreqd>y</lovreqd>
+			<required_in_table>`</required_in_table>
+			<column_type>ro</column_type>
+			<combo_value_prompts>`</combo_value_prompts>
+			<display_width>`</display_width>
+			<save_required>n</save_required>
+			<copy_value_from>`</copy_value_from>
+			<hint>Scheme Code</hint>
+		</field>
+		</fields>
+</table>
+	<table id="query_table">
+	<type>detail</type>
+	<query>`</query>
+	<database_block>n</database_block>
+	<primary_key_fields>`</primary_key_fields>
+	<foreign_key_fields>`</foreign_key_fields>
+	<autoAddNewRow>n</autoAddNewRow>
+	<deleteAllow>n</deleteAllow>
+	<deleteValidateQuery>`</deleteValidateQuery>
+	<modifyValidateQuery>`</modifyValidateQuery>
+	<exportDataToPdf>n</exportDataToPdf>
+	<exportDataToExcel>y</exportDataToExcel>
+	<attachFilter>y</attachFilter>
+	<attachSearch>n</attachSearch>
+	<sortAllow>y</sortAllow>
+	<enablePaging>y</enablePaging>
+	<fields>
+		<field id="smp_code">
+			<fieldquery>`</fieldquery>
+			<fieldquery_map>smp_code</fieldquery_map>
+			<populateQuery>`</populateQuery>
+			<mapToField>`</mapToField>
+			<divObject>`</divObject>
+			<prompt_id>lbl_smp_code</prompt_id>
+			<prompt>Code</prompt>
+			<localePromptId>`</localePromptId>
+			<database>n</database>
+			<column_nm>smp_code</column_nm>
+			<datatype>varchar</datatype>
+			<justify>L</justify>
+			<case_restriction>m</case_restriction>
+			<enabled>y</enabled>
+			<visible>y</visible>
+			<min_length>`</min_length>
+			<max_length>`</max_length>
+			<lowest_value>`</lowest_value>
+			<highest_value>`</highest_value>
+			<required>n</required>
+			<format_mask>`</format_mask>
+			<initial_value>`</initial_value>
+			<isa_code_field>`</isa_code_field>
+			<not_allowed_char>`</not_allowed_char>
+			<lovname>`</lovname>
+			<lovqry>`</lovqry>
+			<column_mapping>`</column_mapping>
+			<lovreqd>`</lovreqd>
+			<required_in_table>`</required_in_table>
+			<column_type>ro</column_type>
+			<combo_value_prompts>`</combo_value_prompts>
+			<display_width>100</display_width>
+			<save_required>n</save_required>
+			<copy_value_from>`</copy_value_from>
+			<hint>Code</hint>
+		</field>
+		<field id="smp_name">
+			<fieldquery>`</fieldquery>
+			<fieldquery_map>smp_name</fieldquery_map>
+			<populateQuery>`</populateQuery>
+			<mapToField>`</mapToField>
+			<divObject>`</divObject>
+			<prompt_id>lbl_smp_name</prompt_id>
+			<prompt>Scheme Name</prompt>
+			<localePromptId>`</localePromptId>
+			<database>n</database>
+			<column_nm>smp_name</column_nm>
+			<datatype>varchar</datatype>
+			<j

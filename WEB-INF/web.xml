@@ -1,0 +1,10 @@
+<web-app>
+	<servlet>
+	    <servlet-name>sql_connector</servlet-name>
+	    <servlet-class>loadGridData</servlet-class>
+  	</servlet>
+    	<servlet-mapping>
+	    <servlet-name>sql_connector</servlet-name>
+	    <url-pattern>/loadGridData.do</url-pattern>
+  	</servlet-mapping>
+</web-app>

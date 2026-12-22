@@ -1,0 +1,1 @@
+delete from querylov_mst_gen where `=%` ### delete from querylov_gen where `=%` ### 

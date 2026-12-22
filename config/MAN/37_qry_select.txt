@@ -1,0 +1,1 @@
+select  (`) fromdate, (`) todate from queryParameter  where `=%` order by ` ### select  (`) srno, (`) brncode, (`) type_of_ac, (`) schmcode, (`) acno, (`) name, (`) maturity_date, (`) const, (`) customerid, (`) balance, (`) rctbal from query_table  order by ` ### 

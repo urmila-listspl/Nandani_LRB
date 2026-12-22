@@ -1,0 +1,1 @@
+select  (`) fromdate, (`) todate from queryParameter  where `=%` order by ` ### select  (`) customerid, (`) lastname, (`) firstname, (`) middlename, (`) introbranch from query_table  order by ` ### 

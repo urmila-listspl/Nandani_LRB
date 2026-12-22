@@ -1,0 +1,1 @@
+ insert into dbbkp_hdr_gen( bkp_status ,bkp_authby ,bkp_authdt ,bkp_curverno ,bkp_comcd  ) values( %bkp_status ,%bkp_authby ,%bkp_authdt ,%bkp_curverno ,%bkp_comcd  )  ### 

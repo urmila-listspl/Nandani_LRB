@@ -1,0 +1,1 @@
+select demoid,demoname from demo  where demoid=%demoid order by demoid ### select dt_id,dt_details from demotlr  where dt_id=%demoid order by dt_id ### 

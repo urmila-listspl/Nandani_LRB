@@ -1,0 +1,1 @@
+delete from errorlog where erl_entryno=%erl_entryno ### 

@@ -1,0 +1,1 @@
+select dbd_drivertype,dbd_driverid,dbd_title,dbd_dblink,dbd_user,to_char(dbd_entdt,'dd/mm/yyyy') dbd_entdt,dbd_entby from dbdrivers  where dbd_drivertype=%dbd_drivertype and dbd_driverid=%dbd_driverid order by dbd_drivertype,dbd_driverid ### 

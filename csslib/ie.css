@@ -1,0 +1,47 @@
+body {
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+
+.logo-img{ width:90px; height:90px;}
+
+.in-wrap{ margin:auto; width:990px; height:AUTO; }
+.main-wrap{ margin:auto; width:1000px; height:AUTO; }
+.in-wrap label{ text-align:right; padding-right:5px;}
+.smallcodechar_property{ height:30px;}
+.x-input{ height:20px;}
+.xx-input{ height:20px;}
+.xxx-input{ height:20px;}
+
+.dhtmlxTabBar{ height:800px; width:800px; margin:auto;}
+
+
+textarea, input[type="text"], input[type="password"], input[type="datetime"], input[type="datetime-local"], input[type="date"], input[type="month"], input[type="time"], input[type="week"], input[type="number"], input[type="email"], input[type="url"], input[type="search"], input[type="tel"], input[type="color"], .uneditable-input {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.075) inset;
+    height:20px;
+       transition: border 0.2s linear 0s, box-shadow 0.2s linear 0s;
+	   padding:2px; 
+}
+
+.inpularge{  margin-left:-1px; width:177px;}
+.from-dt{ margin-left:2px; text-align:right;}
+.stmtd{ margin-left:26px;}
+
+
+.foot_img{ width:200px; height:40px; margin-right:40px;}
+.grey{ color:#6F7375;}
+.list-logo{ width:470px; height:40px;  text-align:left; line-height:40px;}
+.right-foot{ width:430px; height:50px; float:right; margin-right:10px; margin-top:10px;}
+
+.input-last{ width:163px;  border:none; 
+   -webkit-border-radius:3px; 
+   -moz-border-radius:3px; 
+   border-radius:3px; 
+   -webkit-box-shadow:0 0 2px #666 inset; 
+   -moz-box-shadow:0 0 2px #666 inset; 
+   box-shadow:0 0 2px #666 inset; height:25px; margin-bottom:0px; margin-left:12px;}
+   
+   
+ 

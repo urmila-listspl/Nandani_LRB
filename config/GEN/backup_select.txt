@@ -1,0 +1,1 @@
+select bkp_path,bkp_entby,to_char(bkp_entdt,'dd/mm/yyyy') bkp_entdt,bkp_entrytime,bkp_status,bkp_authby,to_char(bkp_authdt,'dd/mm/yyyy') bkp_authdt,bkp_curverno,bkp_comcd from dbbkp_hdr_gen  where bkp_path=%bkp_path order by bkp_path ### 

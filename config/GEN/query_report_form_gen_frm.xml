@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<form>
+	<title>Query Form</title>
+	<labels>
+		<label id="lbl_qrdf_prgid">Query/Report ID</label>
+		<label id="lbl_qrdf_prgid">Query/Report Name</label>
+	</labels>
+	<dynalables>`</dynalables>
+	<gridlabels>`</gridlabels>
+	<gridcolumns>`</gridcolumns>
+	<table id="query_report_form_afi">
+		<type>master</type>
+		<query>`</query>
+		<fields>
+			<field id="qrdf_prgid">
+				<fieldquery>select rdf_desc,rdf_procedure qrdf_dbprocwithprm from rept_defmst_gen where 1= %1 and rdf_module= %3 and rdf_reportcode= %2 union select qrdf_desc,qrdf_dbprocwithprm from queryrept_defmst_gen where 2= %1 and qrdf_prgid= %2 and qrdf_module= %3 </fieldquery>
+				<column_nm>qrdf_prgid</column_nm>
+				<database>y</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>u</case_restriction>
+				<enabled>y</enabled>
+				<max_length>32</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>y</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>n</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>GEN_LOV</lovname>
+				<lovqry>query_rept_form</lovqry>
+				<column_mapping>qrdf_prgid,qrdf_desc,qrdf_dbprocwithprm</column_mapping>
+				<lovreqd>y</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>y</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id="qrdf_desc">
+				<fieldquery>select count(*) cnt from queryrept_prmtl1_gen where qrpm_prgid=%1 </fieldquery>
+				<column_nm>qrdf_desc</column_nm>
+				<database>y</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>m</case_restriction>
+				<enabled>y</enabled>
+				<max_length>382</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>n</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>n</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>y</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id="qrdf_param">
+				<fieldquery>select qrpm_prmid from queryrept_prmtl1_gen where qrpm_module=%1  and qrpm_prgid=%2  and qrpm_qryorrpt='Q' order by qrpm_dispseq</fieldquery>
+				<column_nm>qrdf_param</column_nm>
+				<database>y</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>m</case_restriction>
+				<enabled>y</enabled>
+				<max_length>382</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>n</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>n</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>y</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id="qrdf_linkedqry">
+				<fieldquery>select qrpm_prmid,qrpm_pstoothqry  from queryrept_prmtl1_gen where qrpm_module=%1  and qrpm_prgid=%2  and qrpm_qryorrpt='Q' and qrpm_pstoothqry is not null order by qrpm_dispseq</fieldquery>
+				<column_nm>qrdf_linkedqry</column_nm>
+				<database>y</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>m</case_restriction>
+				<enabled>y</enabled>
+				<max_length>382</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>n</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>n</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>y</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+			<field id="qrdf_dbprocwithprm">
+				<fieldquery>select qrgc_colid,qrgc_colpstoothqry,qrgc_prgid from queryrept_grdcltl2_gen where qrgc_module=%1 and qrgc_prgid=%2 and qrgc_colpstoothqry is not null order by qrgc_coldispseq</fieldquery>
+				<column_nm>qrdf_dbprocwithprm</column_nm>
+				<database>y</database>
+				<datatype>varchar2</datatype>
+				<justify>l</justify>
+				<case_restriction>m</case_restriction>
+				<enabled>y</enabled>
+				<max_length>382</max_length>
+				<lowest_value>`</lowest_value>
+				<highest_value>`</highest_value>
+				<required>n</required>
+				<format_mask>`</format_mask>
+				<initial_value>`</initial_value>
+				<isa_code_field>n</isa_code_field>
+				<not_allowed_char>`</not_allowed_char>
+				<separate_validation_function>`</separate_validation_function>
+				<lovname>`</lovname>
+				<lovqry>`</lovqry>
+				<column_mapping>`</column_mapping>
+				<lovreqd>n</lovreqd>
+				<primary_key>n</primary_key>
+				<save_required>y</save_required>
+				<copy_value_from>`</copy_value_from>
+			</field>
+		</fields>		
+	</table>
+	<table id="query_report_form_afi_dummy">
+	<type>master</type>
+	<query>`</query>
+		<fields>
+			<field id="dummy">
+				<fieldquery>select qlnq_qryseq,qlnq_selectquery,qlnq_fromresult,qlnq_toresult,qlnq_linkqurey
+					from query_linkquery_gen where qlnq_module=%1 and qlnq_prgid=%2 </fieldquery>
+					<column_nm>dummy</column_nm>
+					<database>y</database>
+					<datatype>varchar2</datatype>
+					<justify>l</justify>
+					<case_restriction>u</case_restriction>
+					<enabled>y</enabled>
+					<max_length>32</max_length>
+					<lowest_value>`</lowest_value>
+					<highest_value>`</highest_value>
+					<required>y</required>
+					<format_mask>`</format_mask>
+					<initial_value>`</initial_value>
+					<isa_code_field>n</isa_code_field>
+					<not_allowed_char>`</not_allowed_char>
+					<separate_validation_function>`</separate_validation_function>
+					<lovname>GEN_LOV</lovname>
+					<lovqry>query_rept_form</lovqry>
+					<column_mapping>qrdf_prgid,qrdf_desc,qrdf_linkedqry,qrdf_dbprocwithprm</column_mapping>
+					<lovreqd>y</lovreqd>
+					<primary_key>n</primary_key>
+					<save_required>y</save_required>
+					<copy_value_from>`</copy_value_from>
+			</field>
+			<field id="formname">
+				<fieldquery>select decode(count(1),0,'F','Q') forq from queryrept_defmst_gen where qrdf_module=%1 and qrdf_prgid=%2 </fieldquery>
+					<column_nm>dummy</column_nm>
+					<database>y</database>
+					<datatype>varchar2</datatype>
+					<justify>l</justify>
+					<case_restriction>u</case_restriction>
+					<enabled>y</enabled>
+					<max_length>32</max_length>
+					<lowest_value>`</lowest_value>
+					<highest_value>`</highest_value>
+					<required>y</required>
+					<format_mask>`</format_mask>
+					<initial_value>`</initial_value>
+					<isa_code_field>n</isa_code_field>
+					<not_allowed_char>`</not_allowed_char>
+					<separate_validation_function>`</separate_validation_function>
+					<lovname>GEN_LOV</lovname>
+					<lovqry>query_rept_form</lovqry>
+					<column_mapping>qrdf_prgid,qrdf_desc,qrdf_linkedqry,qrdf_dbprocwithprm</column_mapping>
+					<lovreqd>y</lovreqd>
+					<primary_key>n</primary_key>
+					<save_required>y</save_required>
+					<copy_value_from>`</copy_value_from>
+			</field>
+			<field id="todate">
+				<fieldquery>select to_char(to_date(%1 ,'dd/mm/yyyy')-8,'dd/mm/yyyy') todate from dual</fieldquery>
+					<column_nm>todate</column_nm>
+					<database>y</database>
+					<datatype>varchar2</datatype>
+					<justify>l</justify>
+					<case_restriction>u</case_restriction>
+					<enabled>y</enabled>
+					<max_length>32</max_length>
+					<lowest_value>`</lowest_value>
+					<highest_value>`</highest_value>
+					<required>y</required>
+					<format_mask>`</format_mask>
+					<initial_value>`</initial_value>
+					<isa_code_field>n</isa_code_field>
+					<not_allowed_char>`</not_allowed_char>
+					<separate_validation_function>`</separate_validation_function>
+					<lovname>`</lovname>
+					<lovqry>`</lovqry>
+					<column_mapping>`</column_mapping>
+					<lovreqd>y</lovreqd>
+					<primary_key>n</primary_key>
+					<save_required>n</save_required>
+					<copy_value_from>`</copy_value_from>
+			</field>
+		</fields>		
+	</table>
+</form>	

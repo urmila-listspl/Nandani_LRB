@@ -1,0 +1,1 @@
+ update demo set demoid = %demoid ,demoname = %demoname  where demoid=%demoid ###  update demotlr set dt_id = %dt_id ,dt_details = %dt_details  where dt_id=%dt_id ### 

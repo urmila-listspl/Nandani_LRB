@@ -1,0 +1,1 @@
+select  (`) custcode from queryParameter  where `=%` order by ` ### select  (`) customerid from query_table  order by ` ### 
